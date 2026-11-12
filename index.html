@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Be My Frenzy | Kpop community events in New York City and New Jersey</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFF7FA}
+a{color:#D8125C}a:hover{color:#1A0A12}
+.w{max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.kick{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#D8125C;margin:0 0 10px}
+.h2{font-family:'Caveat Brush',cursive;font-weight:400;font-size:54px;line-height:.95;margin:0;color:#1A0A12}
+.lede{margin:10px 0 0;font-size:17px;line-height:1.55;max-width:620px;color:#3D2A33}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:4px;border:2px solid #1A0A12;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:4px 4px 0 #1A0A12;transition:transform .12s ease,box-shadow .12s ease}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1A0A12}
+.btn-pink{background:#FF2A78;color:#fff}.btn-pink:hover{color:#fff}
+.btn-white{background:#fff;color:#1A0A12}.btn-white:hover{color:#1A0A12}
+.btn-ghost{background:transparent;color:#fff;border-color:#fff;box-shadow:none}.btn-ghost:hover{color:#fff;box-shadow:none;background:rgba(255,255,255,.14)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;margin-bottom:28px}
+.arrows{display:flex;gap:10px}
+.arrow{width:46px;height:46px;border-radius:50%;border:2px solid #1A0A12;background:#fff;color:#1A0A12;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.arrow:hover{background:#FF2A78;border-color:#FF2A78;color:#fff}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;padding:4px 2px 14px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.clip{flex:0 0 216px;scroll-snap-align:start;text-decoration:none;color:#1A0A12}
+.clip .frame{position:relative;border-radius:10px;overflow:hidden;background:#1A0A12}
+.clip img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .25s ease}
+.clip:hover img{transform:scale(1.04)}
+.play{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:#C9FF33;display:flex;align-items:center;justify-content:center}
+.clip span{display:block;margin-top:8px;font-size:14px;font-weight:700;line-height:1.3}
+.art{flex:0 0 auto;scroll-snap-align:start;margin:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:280px}
+.art img{height:240px;width:auto;max-width:none;display:block;border-radius:8px;align-self:flex-start;object-fit:contain}
+.art.cut img{height:180px;border-radius:0;filter:drop-shadow(0 8px 14px rgba(26,10,18,.18))}
+.art figcaption{max-width:260px;font-size:13px;line-height:1.3;color:#5A4650}
+.art figcaption strong{display:block;color:#1A0A12;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+@media (max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols3{grid-template-columns:repeat(1,minmax(0,1fr))}}
+@media (max-width:620px){.cols,.cols2{grid-template-columns:repeat(1,minmax(0,1fr))}.h2{font-size:44px}.art{height:236px}.art img{height:200px}.art.cut img{height:140px}.art.bn img{height:104px}.art.st img{height:120px}}
+.art.st img{height:150px;border-radius:0;filter:drop-shadow(0 6px 10px rgba(26,10,18,.14))}
+.art.fl img{height:150px;border-radius:6px}
+.art.bn img{height:132px;border-radius:6px;box-shadow:0 6px 14px rgba(26,10,18,.14)}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);background:#fff;border-bottom:2px solid #1A0A12;min-height:620px}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:72px 48px 80px max(24px,calc((100vw - 1160px) / 2 + 24px));min-width:0}
+.hero-h1{margin:0;font-size:clamp(48px,6.4vw,92px);line-height:.98;font-weight:800;letter-spacing:-.035em;color:#1A0A12}
+.hero-h1 span{color:#FF2A78;text-decoration:underline;text-decoration-color:#C9FF33;text-decoration-thickness:.12em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+.hero-reel{background:#FF2A78;border-left:2px solid #1A0A12;overflow:hidden;display:flex;justify-content:center;gap:22px;padding:0 24px;height:620px}
+.reel-col{display:flex;flex-direction:column;align-items:center;width:184px;flex:0 0 184px;will-change:transform}
+.reel-col img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:22px;filter:drop-shadow(0 10px 16px rgba(26,10,18,.25))}
+.reel-up{animation:reelUp 46s linear infinite}
+.reel-down{animation:reelDown 52s linear infinite}
+.hero-reel:hover .reel-col{animation-play-state:paused}
+@keyframes reelUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@keyframes reelDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.reel-col{animation:none}}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:6px}
+.soc{display:flex;align-items:center;gap:12px}
+.soc-l{font-size:15px;font-weight:800;color:#1A0A12;margin-right:4px}
+.sq{width:48px;height:48px;box-sizing:border-box;border:2px solid #1A0A12;border-radius:4px;background:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 #1A0A12;color:#1A0A12;transition:transform .12s ease,box-shadow .12s ease}
+.sq:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #1A0A12;color:#1A0A12}
+@keyframes reelLeft{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes reelRight{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (max-width:1024px){
+.hero-twk{display:none}
+.hero{grid-template-columns:minmax(0,1fr);min-height:0}
+.hero-copy{padding:64px 40px 52px;gap:20px}
+.hero-h1{font-size:clamp(44px,8.6vw,84px)}
+.hero-reel{border-left:0;border-top:2px solid #1A0A12;height:auto;flex-direction:column;justify-content:flex-start;gap:18px;padding:26px 0}
+.reel-col{flex-direction:row;width:max-content;flex:0 0 auto}
+.reel-col img{width:146px;margin:0 18px 0 0}
+.reel-up{animation-name:reelLeft;animation-duration:58s}
+.reel-down{animation-name:reelRight;animation-duration:64s}
+}
+@media (max-width:600px){
+.hero-copy{padding:40px 20px 36px;gap:18px}
+.hero-h1{font-size:clamp(40px,11.4vw,56px)}
+.hero-reel{padding:20px 0}
+.reel-down{display:none}
+.reel-col img{width:120px;margin-right:14px;border-radius:8px}
+.hero-cta .btn{width:100%;justify-content:center}
+.foot{padding:36px 0 24px!important}
+.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 16px!important}
+.foot-brand{grid-column:1/-1;gap:6px!important}
+.foot-col{gap:8px!important}
+.foot-col span{font-size:11px!important}
+.foot .flink{font-size:14px!important}
+.foot-copy{margin:24px 0 0!important;padding-top:14px!important;font-size:12px!important}
+}
+.rule{border-top:3px solid #FF2A78;padding-top:14px}
+.hero-copy{position:relative}
+.hero-reel{background-image:url(1fd8d0f4ba2315e490b15645d693c455.png);background-size:900px}
+.spark-l{}
+.spark-p{}
+.twk{position:absolute;pointer-events:none;animation:twk 2.8s ease-in-out infinite}
+.twk-i{display:inline-block;vertical-align:.15em;margin-left:22px;animation:twk 2.8s ease-in-out infinite}
+@keyframes twk{0%,100%{transform:scale(.5) rotate(0deg);opacity:.4}45%{transform:scale(.85) rotate(20deg);opacity:1}60%{transform:scale(.7) rotate(30deg);opacity:.85}}
+.twk,.twk-i{filter:drop-shadow(0 0 6px rgba(255,255,255,1))}
+@media (prefers-reduced-motion:reduce){.twk,.twk-i{animation:none}}
+.mark-note{margin:20px 0 0;font-size:18px;line-height:1.5;font-weight:700;color:#D8125C;max-width:860px}
+
+.rule h3{margin:0 0 6px;font-size:19px;font-weight:800;line-height:1.25}
+.rule p{margin:0;font-size:15px;line-height:1.55;color:#3D2A33}
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:36px 56px}
+.logos img{display:block;width:auto}
+.nav a{color:#1A0A12;text-decoration:none;font-weight:700;font-size:15px}
+.nav a:hover{color:#D8125C}
+.flink{color:#fff;text-decoration:none;font-size:16px;font-weight:500}
+.flink:hover{color:#1A0A12}
+</style>
+
+</head>
+<body>
+
+
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1A0A12; background: #FFF7FA; width: 100%; display: flex; flex-direction: column">
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Main" style="border-bottom: 2px solid #1A0A12; background: #fff">
+    <div class="w" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-top: 16px; padding-bottom: 16px">
+      <a href="#top" style="font-family: 'Caveat Brush', cursive; font-weight: 400; font-size: 32px; line-height: 1; color: #FF2A78">be my frenzy?</a>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+        <a href="#events">Events</a>
+        <a href="#giveaways">Giveaways</a>
+        <a href="#design">Design</a>
+        <a href="#community">Community</a>
+        <a href="#about">About</a>
+        <a class="btn btn-pink" href="#work" style="min-height: 42px; font-size: 13px; padding: 0 16px; color: #fff">Work with us</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="hero">
+    <img class="twk hero-twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="top: 8%; left: calc(54% - 16px); animation-delay: 0s; height: 30px; width: auto"><img class="twk hero-twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="top: 46%; left: calc(54% - 12px); animation-delay: 1.1s; height: 18px; width: auto"><img class="twk hero-twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="top: 85%; left: calc(54% - 18px); animation-delay: 0.6s; height: 22px; width: auto">
+    <div class="hero-copy">
+      <p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #D8125C">New York City · New Jersey</p>
+      <h1 class="hero-h1">Where Kpop fans <span>find their people</span></h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.55; max-width: 500px; color: #3D2A33">Cupsleeve days, concert welcome parties, birthday takeovers and giveaways since 2022</p>
+      <div class="hero-cta">
+        <a class="btn btn-pink" href="#events">See past events</a>
+        <div class="soc">
+          <span class="soc-l">Follow @bemyfrenzy</span>
+          <a class="sq" href="https://x.com/bemyfrenzy" aria-label="Be My Frenzy on X"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+          <a class="sq" href="https://www.instagram.com/bemyfrenzy/" aria-label="Be My Frenzy on Instagram"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a class="sq" href="https://www.tiktok.com/@bemyfrenzy" aria-label="Be My Frenzy on TikTok"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-reel" aria-hidden="true">
+      <div class="reel-col reel-up" id="heroAReel"></div>
+      <div class="reel-col reel-down" id="heroBReel"></div>
+    </div>
+  </header>
+
+  <!-- PROOF STRIP -->
+  <section aria-label="At a glance" style="background: #fff; border-bottom: 2px solid #1A0A12">
+    <div class="w cols" style="padding-top: 28px; padding-bottom: 28px">
+      <div><div style="font-size: 38px; font-weight: 800; line-height: 1; color: #FF2A78">4,300+</div><div style="font-size: 15px; color: #3D2A33; margin-top: 4px">attendees</div></div>
+      <div><div style="font-size: 38px; font-weight: 800; line-height: 1; color: #FF2A78">20+</div><div style="font-size: 15px; color: #3D2A33; margin-top: 4px">events since 2022</div></div>
+      <div><div style="font-size: 38px; font-weight: 800; line-height: 1; color: #FF2A78">45+</div><div style="font-size: 15px; color: #3D2A33; margin-top: 4px">business partners and vendors</div></div>
+      <div><div style="font-size: 38px; font-weight: 800; line-height: 1; color: #FF2A78">21</div><div style="font-size: 15px; color: #3D2A33; margin-top: 4px">artists celebrated</div></div>
+    </div>
+  </section>
+
+  <!-- UP CLOSE -->
+  <section id="events" style="padding: 64px 0 24px; position: relative">
+    <img class="twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="top: 14px; right: 8px; animation-delay: 0.3s; height: 16px; width: auto">
+    <div class="w">
+      <div class="head">
+        <div>
+          <p class="kick">Up close</p>
+          <h2 class="h2">From past events</h2>
+        </div>
+        <div class="arrows">
+          <button class="arrow" type="button" aria-label="Scroll clips left" id="clipsPrevBtn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="arrow" type="button" aria-label="Scroll clips right" id="clipsNextBtn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="track" id="clipsTrack"></div>
+    </div>
+  </section>
+
+  <!-- EVENT TYPES -->
+  <section class="spark-l" style="padding: 48px 0 56px; position: relative">
+    <img class="twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="bottom: 10%; left: 6px; animation-delay: 0.8s; height: 20px; width: auto">
+    <div class="w">
+      <p class="kick">Event types</p>
+      <h2 class="h2">The moments fans show up for</h2>
+      <p class="lede" style="margin-bottom: 30px">The kind of days where fans meet their concert crew, start group chats that keep going long after and bond over photocard pulls</p>
+      <div class="cols">
+        <div class="rule"><h3>Album launches</h3><p>Release week cupsleeve days and listening meetups</p></div>
+        <div class="rule"><h3>Concert welcome parties</h3><p>Banner projects, cupsleeves near the venue and ticketed pre-show events</p></div>
+        <div class="rule"><h3>Birthdays</h3><p>Café takeovers with custom drinks, freebies and a photo wall</p></div>
+        <div class="rule"><h3>Group anniversaries</h3><p>Debut anniversary celebrations and bakery collabs</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIVEAWAYS -->
+  <section id="giveaways" class="spark-l" style="background: #FFE1EB; border-top: 2px solid #1A0A12; border-bottom: 2px solid #1A0A12; padding: 52px 0; position: relative">
+    <img class="twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="top: 16%; right: 10px; animation-delay: 1.4s; height: 16px; width: auto">
+    <div class="w" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px">
+      <div style="flex: 1 1 360px; min-width: 0">
+        <p class="kick">Giveaways</p>
+        <h2 class="h2">Free tickets, signed albums and more</h2>
+      </div>
+      <div style="flex: 1 1 360px; min-width: 0">
+        <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #1A0A12">Concert tickets, signed albums, lightsticks and merch up for grabs online and at events</p>
+        <a href="https://x.com/bemyfrenzy" style="display: inline-block; margin-top: 12px; font-weight: 800; font-size: 16px">Follow @bemyfrenzy so you never miss a drop</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN -->
+  <section id="design" style="padding: 64px 0 56px; background: #fff; border-bottom: 2px solid #1A0A12; position: relative">
+    <img class="twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="bottom: 12%; left: 10px; animation-delay: 0.5s; height: 18px; width: auto">
+    <div class="w">
+      <div class="head">
+        <div>
+          <p class="kick">Design studio</p>
+          <h2 class="h2">Original designs</h2>
+          <p class="lede">Cupsleeves, photocards, banners, pins and stickers, all designed in house</p>
+        </div>
+        <div class="arrows">
+          <button class="arrow" type="button" aria-label="Scroll designs left" id="artPrevBtn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="arrow" type="button" aria-label="Scroll designs right" id="artNextBtn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="track" id="artTrack" style="gap: 28px"></div>
+    </div>
+  </section>
+
+  <!-- ARTISTS -->
+  <section style="padding: 64px 0 40px; position: relative">
+    <img class="twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="top: 22%; right: 8px; animation-delay: 1.0s; height: 20px; width: auto">
+    <div class="w">
+      <p class="kick">Since 2022</p>
+      <h2 class="h2" style="margin-bottom: 22px">Artists celebrated</h2>
+      <p style="margin: 0; font-size: 24px; line-height: 1.6; font-weight: 700; color: #1A0A12; max-width: 1000px">SHINee · Taemin · Key · Onew · Minho · EXO · NCT DREAM · NCT 127 · SEVENTEEN · ENHYPEN · ATEEZ · Stray Kids · The Boyz · (G)I-DLE · Dreamcatcher · ITZY · BLACKPINK · Mark Tuan · Sunmi · Woosung · JUNNY</p>
+      <p style="margin: 22px 0 0; font-size: 15px; line-height: 1.6; color: #5A4650; max-width: 860px">Venues include Hana House, Bibble &amp; Sip, Debutea, Cafe Madeline, Grace Street, Paris Baguette and Mocha Town, from Manhattan and Brooklyn to Queens, Long Island and Newark</p>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community" style="padding: 48px 0 64px; position: relative">
+    <img class="twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="bottom: 16%; left: 12px; animation-delay: 0.2s; height: 16px; width: auto">
+    <div class="w">
+      <p class="kick">Giving back</p>
+      <h2 class="h2" style="margin-bottom: 32px">Community</h2>
+      <div class="cols2">
+        <div style="display: flex; gap: 20px; align-items: flex-start">
+          <div style="font-size: 52px; font-weight: 800; line-height: .9; color: #FF2A78; flex: 0 0 auto">100+</div>
+          <div><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 800">Voters registered</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D2A33">Hosted voter registration stations at 2022 events, signing up more than 100 new US voters</p></div>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: flex-start">
+          <img src="8f3fd34f48a89cfeda6bafbf620f4245.png" alt="Shiny Foundation logo" style="height: 64px; width: auto; flex: 0 0 auto; display: block">
+          <div><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 800">Shiny Foundation donations</h3><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3D2A33">Proceeds from select events have gone to the <a href="https://www.shiny.or.kr">Shiny Foundation</a>, founded by SHINee Jonghyun's family to support young artists in Korea</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section id="partners" style="padding: 56px 0 64px; background: #fff; border-top: 2px solid #1A0A12; position: relative">
+    <img class="twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="top: 12%; right: 6px; animation-delay: 1.6s; height: 18px; width: auto">
+    <div class="w">
+      <div style="text-align: center; margin-bottom: 36px">
+        <p class="kick">Partners and sponsors</p>
+        <h2 class="h2">In good company</h2>
+        <p class="lede" style="margin-left: auto; margin-right: auto">Giveaways, promotions, sponsorships and more, plus 45+ local vendors and makers</p>
+      </div>
+      <div class="logos">
+        <img src="cc8b8299a94d38368cec50e393af3b94.png" alt="Sean Healy Presents (webookbands)" style="height: 60px">
+        <img src="52af57c82c52c67201185fa8e8b39824.png" alt="Hana House" style="height: 72px">
+        <img src="215f599ee25f983cab3c3cac71c5ef9b.png" alt="hello82" style="height: 32px">
+        <img src="31da303b8a1f4b92869cb8a099f7fb0f.png" alt="Kpop Nara" style="height: 66px">
+        <img src="93b582dfa08a915489a811b3a62bffc0.png" alt="Ktown Honey" style="height: 50px">
+        <img src="ab4f669e1ba041fe145e607455825845.png" alt="Photoism US" style="height: 44px">
+        <img src="28d4541faf24e080e8c6cf2a205b03fd.png" alt="NYC SHINee" style="height: 72px">
+        <a href="https://koreanconvenience.com" style="text-decoration: none; color: #1A0A12; font-weight: 800; font-size: 20px">Korean Convenience</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <section id="press" class="spark-p" style="background: #FF2A78; color: #fff; border-top: 2px solid #1A0A12; border-bottom: 2px solid #1A0A12; padding: 52px 0; position: relative">
+    <img class="twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="top: 50%; left: 6px; animation-delay: 0.9s; height: 14px; width: auto">
+    <div class="w" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px">
+      <p class="kick" style="color: #fff; margin: 0; flex: 0 0 auto">As seen in</p>
+      <div class="logos" style="flex: 1 1 520px; justify-content: space-around; gap: 32px 56px">
+        <a href="https://gothamist.com/arts-entertainment/a-complete-guide-to-nycs-k-pop-scene-bands-cupsleeves-and-more" aria-label="Gothamist feature"><img src="cadeae53fd1f5685b4301779642cfcab.svg" alt="Gothamist" style="height: 42px"></a>
+        <a href="https://www.instagram.com/kpopnyc1/" style="text-decoration: none; color: #fff; font-size: 36px; font-weight: 800; letter-spacing: -.03em; line-height: 1">kpop nyc</a>
+        <a href="https://hello82.com" aria-label="hello82"><img src="46cd3a6d3f304e03a22713b8ef746ec8.png" alt="hello82" style="height: 34px"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK WITH US -->
+  <section id="work" style="padding: 64px 0 72px; background: #fff; border-top: 2px solid #1A0A12; position: relative">
+    <img class="twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="bottom: 10%; right: 10px; animation-delay: 0.4s; height: 20px; width: auto">
+    <div class="w">
+      <p class="kick">For brands and organizers</p>
+      <h2 class="h2">Work with Be My Frenzy</h2>
+      <p class="lede" style="margin-bottom: 8px">Venues, promoters, sponsors and hosts looking to meet fans in person</p>
+      <p class="lede" style="margin-bottom: 32px">For brands and organizers, we'd be happy to collaborate on promotions too</p>
+      <div class="cols3">
+        <div class="rule"><h3>Brand activations</h3><p>Sponsored cupsleeve days, pre-show events, giveaways and sampling, with social promotion before and after</p></div>
+        <div class="rule"><h3>Event hosting support</h3><p>Venue matching, vendor lineups, run of show, volunteers and promotion for your own fan event</p></div>
+        <div class="rule"><h3>Event and merch design</h3><p>Cupsleeves, photocard sets, stickers, flyers, menus and banners, ready to print</p></div>
+      </div>
+      <div style="margin-top: 40px">
+        <a class="btn btn-pink" href="mailto:bemyfrenzy@gmail.com?subject=Working%20with%20Be%20My%20Frenzy" style="color: #fff">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="spark-l" style="background-color: #FFE1EB; border-top: 2px solid #1A0A12; padding: 72px 0 80px; position: relative">
+    <img class="twk" src="ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="top: 14%; left: 8px; animation-delay: 1.2s; height: 18px; width: auto">
+    <div class="w" style="display: flex; flex-wrap: wrap; gap: 28px 56px; align-items: flex-start">
+      <div style="flex: 1 1 300px; min-width: 0">
+        <p class="kick">About</p>
+        <h2 class="h2" style="margin: 0">Fans first</h2>
+      </div>
+      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; font-size: 20px; line-height: 1.6; color: #3D2A33; padding-top: 6px">
+        <p style="margin: 0">Be My Frenzy started in New York in 2022 under the name NYC Fan Projects. The founders have been fans for almost 20 years, and it all started with SHINee</p>
+        <p style="margin: 0">Every event is built for the people in the room, with space to celebrate, trade photocards, make friends and support local makers</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot" style="background: #FF2A78; color: #fff; padding: 52px 0 36px; border-top: 2px solid #1A0A12">
+    <div class="w">
+      <div class="foot-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px">
+        <div class="foot-brand" style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-family: 'Caveat Brush', cursive; font-size: 42px; line-height: 1; color: #C9FF33; text-shadow: 3px 3px 0 #1A0A12">be my frenzy?</span>
+          <span style="font-size: 15px; color: #fff; line-height: 1.5">Made by fans, for fans</span>
+        </div>
+        <div class="foot-col" style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #1A0A12">Follow</span>
+          <a class="flink" href="https://www.instagram.com/bemyfrenzy/">Instagram</a>
+          <a class="flink" href="https://www.tiktok.com/@bemyfrenzy">TikTok</a>
+          <a class="flink" href="https://x.com/bemyfrenzy">X</a>
+        </div>
+        <div class="foot-col" style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #1A0A12">Shop</span>
+          <a class="flink" href="https://linktr.ee/bemyfrenzy">Fan merch</a>
+          <span style="font-size: 14px; color: #fff; opacity: .9">Ships anywhere in the US</span>
+        </div>
+        <div class="foot-col" style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #1A0A12">Work with us</span>
+          <a class="flink" href="mailto:bemyfrenzy@gmail.com?subject=Sponsorship%20inquiry">Sponsorships</a>
+          <a class="flink" href="mailto:bemyfrenzy@gmail.com?subject=Event%20inquiry">Host an event</a>
+          <a class="flink" href="mailto:bemyfrenzy@gmail.com?subject=Design%20request">Design requests</a>
+          <a class="flink" href="mailto:bemyfrenzy@gmail.com?subject=Press%20inquiry">Press</a>
+        </div>
+      </div>
+      <p class="foot-copy" style="margin: 40px 0 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.5); font-size: 13px; color: #fff">© 2026 Be My Frenzy · Independent and fan run, not affiliated with any artist or label</p>
+    </div>
+  </footer>
+
+</div>
+<script>
+(function() {
+  var IMG_EXT = {"00ac8f28b96ae3768c08c627d4afe4f8": "png", "0217decd01f03d0956d9a14212ebe341": "png", "03bd9ebd5a5ee2521f1f30a4e181b01c": "png", "05195cbb712fceeba0685a986156dbcb": "jpg", "056e8c594766f91355aa295c59ce3ce2": "png", "07c0efdd0bc8e06396a9a8aa6f11de20": "png", "0a0f79272e1d7c66e5a170ef1b804bdf": "jpg", "0c6d383a7deafdeac77fede7f4bbba72": "png", "0eeb10633238230826eac6977de9c5db": "png", "14941c03b5e6570c0eab8766c5d444cd": "png", "1fd8d0f4ba2315e490b15645d693c455": "png", "215f599ee25f983cab3c3cac71c5ef9b": "png", "27dcb5adb4ea9c692fa9a3b022045f7b": "png", "287f3c9212e365cf9bcff64f0a5453e6": "jpg", "28d4541faf24e080e8c6cf2a205b03fd": "png", "2aa29b2bc03c38110a7d9e31fb0671a4": "png", "2be294332467039eb0e3e5ef25d27d09": "png", "2c6e4a3f408e0a94e43d0f8ace6ee075": "png", "2e5020675506e47471d7cbf01f604c4a": "png", "31da303b8a1f4b92869cb8a099f7fb0f": "png", "3d9a6ce0444cc49cc8e3fc1160de79b5": "png", "3f03e2e98e7255a6174c40b93437e85d": "jpg", "46cd3a6d3f304e03a22713b8ef746ec8": "png", "51fc1b2dd670f1f2fc77bdbdf3f89361": "png", "52af57c82c52c67201185fa8e8b39824": "png", "53057fc8b78143e0255eb52060aee9a9": "png", "534ff24285fc6844ff8ea8ec18e8442b": "png", "5573afbf0edd1f632cb423f60201fff1": "png", "645afdb2ec27566f71d14ff5b1a85eae": "jpg", "69660c24c2fb9a35912ef9eccff210d2": "png", "7a3b2eac7a95a1a03291b327d87df012": "png", "7d63c50fe66d8df22769c6b5371cac77": "png", "7e5421e4d8ba70460cdda7a6f26ad4d5": "png", "81eab97d47a6606a7f0bfaf142efb54e": "png", "827a53931a85e7a24726048f0f59fae0": "jpg", "8f3fd34f48a89cfeda6bafbf620f4245": "png", "9010db279f826ab25152d00a69ef25ab": "jpg", "93b582dfa08a915489a811b3a62bffc0": "png", "9ed9737f3e59adfa5c666a5bca517caf": "jpg", "a3fa12abe49c89aa5a775835c21b9fb8": "png", "aa34c1b514a3dfa4c443a429c1cb8009": "png", "ab0ca7974d876fcd8aaaaf81d30029e7": "png", "ab4f669e1ba041fe145e607455825845": "png", "b2572bc2fdba6f782e30ef16c4118775": "png", "b43643d807b81b239eff0f5a68bbeaf7": "png", "b7100ae96622152237441f7e08fa514a": "png", "bbd6d6968660c6d6c7f4c15875ad9f8a": "png", "cac1edea3d85c958c9351639ba1c5bd5": "png", "cadeae53fd1f5685b4301779642cfcab": "svg", "cc8b8299a94d38368cec50e393af3b94": "png", "ced8edec0ef284d30d7ef27a8524e9de": "jpg", "d10a0de9ff513ffda859ad77c666e03e": "png", "d3354adf9d505a699de5d60f149378ba": "png", "d62cc05bdf1cd65424ebe5a832d66317": "png", "d64b6e9b7855951f54700ac063b32737": "png", "db874889c97103963aba2fe2d28d608a": "png", "dd396eacd1882673398bfd0a4bdb495a": "png", "df5c2d1caadcee7099ca239db6f42f8a": "jpg", "e45ba92bf9efe73ec7e9867c83372729": "png", "ea9209f0916784e074924b4305ff312c": "png", "f65beaabe10499d8931beaa70dd24539": "png", "f8cb9fc28a8262ebf81d0d20006317c6": "png", "fa7ada1d672652908764438d2c74cac8": "png"};
+  function img(id) { return '' + id + '.' + (IMG_EXT[id] || 'png'); }
+  function reel(ids) {
+    var doubled = ids.concat(ids);
+    return doubled.map(function(id) { return { src: img(id) }; });
+  }
+  var tt = 'https://www.tiktok.com/@bemyfrenzy/video/';
+  const C = 'art cut', F = 'art', S = 'art st', B = 'art fl', BN = 'art bn', W = 'art bn';
+  var clips = [
+      { src: 'ced8edec0ef284d30d7ef27a8524e9de.jpg', title: 'Taemin in NYC fan project, 2025', alt: 'Taemin on stage at Kings Theatre holding the NYC fan banner', href: 'https://www.tiktok.com/@nycshinee/video/7471330081382698282' },
+      { src: '0a0f79272e1d7c66e5a170ef1b804bdf.jpg', title: 'NCT DREAM set, 2024', alt: 'NCT DREAM photocards and cupsleeve on a table', href: tt + '7416180513410633006' },
+      { src: '9010db279f826ab25152d00a69ef25ab.jpg', title: 'Taemin song event, 2025', alt: 'Taemin on stage at Kings Theatre in February 2025', href: 'https://www.tiktok.com/@nycshinee/video/7471330270822550830' },
+      { src: '3f03e2e98e7255a6174c40b93437e85d.jpg', title: 'SEVENTEEN Be the Sun, Newark 2022', alt: 'SVT Be the Sun lightbox sign on day one at Mocha Town in Newark', href: tt + '7140034467766209838' },
+      { src: '05195cbb712fceeba0685a986156dbcb.jpg', title: 'Taemin Day at Debutea, 2024', alt: 'Taemin Day 2024 cupsleeve event at Debutea', href: tt + '7392378083237694766' },
+      { src: 'df5c2d1caadcee7099ca239db6f42f8a.jpg', title: 'Sunmi banner project, 2022', alt: 'Purple Good Girl Gone Mad banner for the Sunmi NYC concert', href: tt + '7138630705516383531' },
+      { src: '287f3c9212e365cf9bcff64f0a5453e6.jpg', title: 'SHINee Day holo sleeve, 2024', alt: 'Holographic SHINee Day cupsleeve held outdoors', href: tt + '7372743477408615726' },
+      { src: '9ed9737f3e59adfa5c666a5bca517caf.jpg', title: 'ENHYPEN Manifesto, 2022', alt: 'Stack of printed ENHYPEN Manifesto cupsleeves', href: tt + '7154513160454688042' }
+    ];
+  var art = [
+      { cls: F, src: 'd64b6e9b7855951f54700ac063b32737.png', title: 'NCT DREAM', meta: 'Photocard', alt: 'Sky blue NCT DREAM photocard with pixel clouds' },
+      { cls: C, src: '534ff24285fc6844ff8ea8ec18e8442b.png', title: 'SHINee anniversary', meta: 'Cupsleeve', alt: 'Teal glitter SHINee anniversary cupsleeve' },
+      { cls: C, src: '056e8c594766f91355aa295c59ce3ce2.png', title: 'ATEEZ Towards the Light', meta: 'Gold foil cupsleeve', alt: 'Black and gold ATEEZ crown cupsleeve' },
+      { cls: F, src: '3d9a6ce0444cc49cc8e3fc1160de79b5.png', title: 'Taemin pre-show party', meta: 'Photocard', alt: 'Black Taemin in NYC pre-show party photocard' },
+      { cls: C, src: '2c6e4a3f408e0a94e43d0f8ace6ee075.png', title: 'NCT DREAM The Dream Show 2', meta: 'Cupsleeve', alt: 'Rainbow NCT DREAM cupsleeve with a smiling sunflower' },
+      { cls: F, src: 'fa7ada1d672652908764438d2c74cac8.png', title: 'SHINee Day trading card', meta: 'Photocard', alt: 'SHINee trading card styled like a Pokémon card' },
+      { cls: BN, src: 'd10a0de9ff513ffda859ad77c666e03e.png', title: 'ATZ NYC', meta: 'Banner', alt: 'ATEEZ graffiti banner' },
+      { cls: C, src: '5573afbf0edd1f632cb423f60201fff1.png', title: 'Taemin in NYC', meta: 'Cupsleeve', alt: 'Turquoise Taemin in NYC cupsleeve' },
+      { cls: BN, src: 'b2572bc2fdba6f782e30ef16c4118775.png', title: 'NCT DREAM', meta: 'Banner', alt: 'Green NCT DREAM member banner' },
+      { cls: BN, src: 'a3fa12abe49c89aa5a775835c21b9fb8.png', title: 'Key’s light shines so bright', meta: 'Banner', alt: 'Purple KEYLAND in NYC banner with yellow lettering' },
+      { cls: S, src: 'ea9209f0916784e074924b4305ff312c.png', title: '8M1T', meta: 'Holo button pin', alt: 'Black and yellow 8M1T graffiti pin' },
+      { cls: F, src: '2be294332467039eb0e3e5ef25d27d09.png', title: 'Key Good and Great ID', meta: 'Photocard', alt: 'Pink Key ID style photocard' },
+      { cls: S, src: '0217decd01f03d0956d9a14212ebe341.png', title: 'NCT DREAM clouds', meta: 'Sticker', alt: 'Round pixel cloud NCT DREAM sticker' },
+      { cls: S, src: '0eeb10633238230826eac6977de9c5db.png', title: 'Key Day K', meta: 'Button pin', alt: 'Pink K button pin with a crown' },
+      { cls: C, src: 'aa34c1b514a3dfa4c443a429c1cb8009.png', title: '(G)I-DLE Free-ty', meta: 'Cupsleeve', alt: 'Pink (G)I-DLE I am Free-ty cupsleeve' },
+      { cls: C, src: '14941c03b5e6570c0eab8766c5d444cd.png', title: 'Jonghyun Day', meta: 'Cupsleeve', alt: 'Deep red Happy Jonghyun Day cupsleeve' },
+      { cls: S, src: 'f65beaabe10499d8931beaa70dd24539.png', title: 'ATEEZ crest', meta: 'Sticker', alt: 'Gold ATEEZ crest sticker' },
+      { cls: F, src: '81eab97d47a6606a7f0bfaf142efb54e.png', title: 'Onew Day', meta: 'Photocard', alt: 'Taupe Onew Day photocard with a bunny' },
+      { cls: BN, src: '69660c24c2fb9a35912ef9eccff210d2.png', title: 'NCT DREAM in the clouds', meta: 'Banner', alt: 'Pixel cloud NCT DREAM banner' },
+      { cls: BN, src: '27dcb5adb4ea9c692fa9a3b022045f7b.png', title: 'NY loves Taemin', meta: 'Banner', alt: 'Black NY heart Taemin banner' },
+      { cls: F, src: 'dd396eacd1882673398bfd0a4bdb495a.png', title: 'ENHYPEN Fate', meta: 'Photocard', alt: 'Red ENHYPEN Fate tour photocard' },
+      { cls: F, src: '2aa29b2bc03c38110a7d9e31fb0671a4.png', title: 'Minho Day', meta: 'Photocard', alt: 'Minho Day photocard on torn notebook paper' },
+      { cls: F, src: '7e5421e4d8ba70460cdda7a6f26ad4d5.png', title: 'BLACKPINK', meta: 'Photocard', alt: 'Black BLACKPINK photocard with pink sparkle' },
+      { cls: W, src: '03bd9ebd5a5ee2521f1f30a4e181b01c.png', title: 'Shawol Trainee Card', meta: 'Sticker', alt: 'Mint Shawol Trainee Card sticker' },
+      { cls: S, src: '7a3b2eac7a95a1a03291b327d87df012.png', title: 'I am Free-ty', meta: 'Sticker', alt: 'Pink cloud I am Free-ty sticker' },
+      { cls: C, src: 'e45ba92bf9efe73ec7e9867c83372729.png', title: 'Onew Day', meta: 'Cupsleeve', alt: 'Onew Day cupsleeve' },
+      { cls: BN, src: 'b43643d807b81b239eff0f5a68bbeaf7.png', title: 'JENNIE', meta: 'Banner', alt: 'Pink Jennie banner with My Melody' },
+      { cls: F, src: 'f8cb9fc28a8262ebf81d0d20006317c6.png', title: 'Everyday is SHINee Day', meta: 'Photocard', alt: 'Teal SHINee Day photocard with a diamond' },
+      { cls: F, src: '827a53931a85e7a24726048f0f59fae0.jpg', title: 'The Boyz over Flowers', meta: 'Photocard', alt: 'The Boyz photocard with a red heart' },
+      { cls: F, src: '00ac8f28b96ae3768c08c627d4afe4f8.png', title: 'Taem Day', meta: 'Photocard', alt: 'Orange Taem Day photocard with cats' },
+      { cls: S, src: 'bbd6d6968660c6d6c7f4c15875ad9f8a.png', title: 'ENHYPEN Fate', meta: 'Button pin', alt: 'Red rose ENHYPEN Fate pin' },
+      { cls: C, src: 'db874889c97103963aba2fe2d28d608a.png', title: 'Taemin Chella', meta: 'Cupsleeve', alt: 'Black and teal graffiti Taemin cupsleeve' },
+      { cls: F, src: 'd62cc05bdf1cd65424ebe5a832d66317.png', title: '(G)I-DLE Free-ty', meta: 'Photocard', alt: 'Pink I am Free-ty photocard' },
+      { cls: F, src: 'b7100ae96622152237441f7e08fa514a.png', title: 'This Key is good and great', meta: 'Photocard', alt: 'Pink Key photocard with a crown and hearts' },
+      { cls: S, src: '0c6d383a7deafdeac77fede7f4bbba72.png', title: 'BLACKPINK crown', meta: 'Holo pin', alt: 'Black BLACKPINK pin with a pink crown' },
+      { cls: F, src: '645afdb2ec27566f71d14ff5b1a85eae.jpg', title: 'Taemin Day', meta: 'Photocard', alt: 'Lavender Taemin Day photocard with flowers' },
+      { cls: S, src: 'cac1edea3d85c958c9351639ba1c5bd5.png', title: 'I feel', meta: 'Temporary tattoo', alt: 'Playing card style I feel tattoo' },
+      { cls: C, src: '53057fc8b78143e0255eb52060aee9a9.png', title: 'Minho Day', meta: 'Cupsleeve', alt: 'Minho Day cupsleeve' },
+      { cls: S, src: '51fc1b2dd670f1f2fc77bdbdf3f89361.png', title: 'Free-ty castle', meta: 'Button pin', alt: 'Pink casino chip pin with a castle' },
+      { cls: F, src: '07c0efdd0bc8e06396a9a8aa6f11de20.png', title: 'Key, that’s so brat', meta: 'Photocard', alt: 'Lime green Key photocard' },
+      { cls: F, src: '7d63c50fe66d8df22769c6b5371cac77.png', title: 'BLACKPINK Born Pink', meta: 'Photocard', alt: 'Starry BLACKPINK Born Pink photocard' },
+      { cls: F, src: 'd3354adf9d505a699de5d60f149378ba.png', title: 'KEYLAND in NYC', meta: 'Photocard', alt: 'Pink starry KEYLAND in NYC photocard' }
+    ];
+  var heroA = reel(['d64b6e9b7855951f54700ac063b32737','056e8c594766f91355aa295c59ce3ce2','3d9a6ce0444cc49cc8e3fc1160de79b5','0217decd01f03d0956d9a14212ebe341','d62cc05bdf1cd65424ebe5a832d66317','ea9209f0916784e074924b4305ff312c','2be294332467039eb0e3e5ef25d27d09']);
+  var heroB = reel(['f65beaabe10499d8931beaa70dd24539','81eab97d47a6606a7f0bfaf142efb54e','2c6e4a3f408e0a94e43d0f8ace6ee075','7e5421e4d8ba70460cdda7a6f26ad4d5','b2572bc2fdba6f782e30ef16c4118775','07c0efdd0bc8e06396a9a8aa6f11de20','dd396eacd1882673398bfd0a4bdb495a']);
+
+  function renderClip(c) {
+    var a = document.createElement('a');
+    a.className = 'clip';
+    a.href = c.href;
+    a.innerHTML = '<div class="frame"><img src="' + c.src + '" alt="' + c.alt.replace(/"/g, '&quot;') + '"><span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="#1A0A12"><path d="M7 4l13 8-13 8z"/></svg></span></div><span>' + c.title + '</span>';
+    return a;
+  }
+  function renderArt(d) {
+    var fig = document.createElement('figure');
+    fig.className = d.cls;
+    fig.innerHTML = '<img src="' + d.src + '" alt="' + d.alt.replace(/"/g, '&quot;') + '"><figcaption><strong>' + d.title + '</strong>' + d.meta + '</figcaption>';
+    return fig;
+  }
+  function renderReelImg(h) {
+    var img = document.createElement('img');
+    img.src = h.src;
+    img.alt = '';
+    return img;
+  }
+
+  var clipsTrack = document.getElementById('clipsTrack');
+  clips.forEach(function(c) { clipsTrack.appendChild(renderClip(c)); });
+
+  var artTrack = document.getElementById('artTrack');
+  art.forEach(function(d) { artTrack.appendChild(renderArt(d)); });
+
+  var heroAReel = document.getElementById('heroAReel');
+  heroA.forEach(function(h) { heroAReel.appendChild(renderReelImg(h)); });
+
+  var heroBReel = document.getElementById('heroBReel');
+  heroB.forEach(function(h) { heroBReel.appendChild(renderReelImg(h)); });
+
+  var paused = { clips: false, art: false };
+  function trackEl(name) { return document.getElementById(name === 'clips' ? 'clipsTrack' : 'artTrack'); }
+  function step(name, dir) {
+    var el = trackEl(name);
+    if (!el) return;
+    var first = el.firstElementChild;
+    var unit = first ? first.getBoundingClientRect().width + 24 : 240;
+    var atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+    if (dir > 0 && atEnd) { el.scrollTo({ left: 0, behavior: 'smooth' }); return; }
+    if (dir < 0 && el.scrollLeft <= 4) { el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' }); return; }
+    el.scrollBy({ left: dir * unit, behavior: 'smooth' });
+  }
+
+  document.getElementById('clipsPrevBtn').addEventListener('click', function() { step('clips', -1); });
+  document.getElementById('clipsNextBtn').addEventListener('click', function() { step('clips', 1); });
+  document.getElementById('artPrevBtn').addEventListener('click', function() { step('art', -1); });
+  document.getElementById('artNextBtn').addEventListener('click', function() { step('art', 1); });
+
+  clipsTrack.addEventListener('mouseenter', function() { paused.clips = true; });
+  clipsTrack.addEventListener('mouseleave', function() { paused.clips = false; });
+  artTrack.addEventListener('mouseenter', function() { paused.art = true; });
+  artTrack.addEventListener('mouseleave', function() { paused.art = false; });
+
+  setInterval(function() {
+    if (!paused.clips) step('clips', 1);
+    if (!paused.art) step('art', 1);
+  }, 3200);
+})();
+</script>
+</body>
+</html>
