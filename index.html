@@ -121,18 +121,37 @@ section,footer{padding-top:32px!important;padding-bottom:32px!important;border-c
 .nav a:hover{color:#D8125C}
 .flink{color:#fff;text-decoration:none;font-size:16px;font-weight:500}
 .flink:hover{color:#1A0A12}
+.nav-toggle-cb{display:none}
+.nav-toggle{display:none;align-items:center;justify-content:center;width:40px;height:40px;cursor:pointer;flex:0 0 auto}
+.nav-toggle svg{display:block}
+.nav-toggle .x{display:none}
+.nav-toggle-cb:checked + .nav-toggle .burger{display:none}
+.nav-toggle-cb:checked + .nav-toggle .x{display:block}
+.nav-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+@media (max-width:760px){
+.nav .w{flex-wrap:nowrap;justify-content:space-between}
+.nav-toggle{display:inline-flex}
+.nav-links{display:none;flex-direction:column;align-items:stretch;width:100%;gap:4px;padding:14px 0 18px;order:3}
+.nav-links a:not(.btn){padding:10px 2px;font-size:17px}
+.nav-links .btn{margin-top:10px;width:100%;justify-content:center;box-sizing:border-box}
+.nav-toggle-cb:checked ~ .nav-links{display:flex}
+}
 </style>
 
 </head>
 <body>
-<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1A0A12; background: #FFF7FA; width: 100%; display: flex; flex-direction: column">
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1A0A12; background: #FFF7FA; width: 100%; display: flex; flex-direction: column">
 
   <!-- NAV -->
   <nav class="nav" aria-label="Main" style="border-bottom: 2px solid #1A0A12; background: #fff">
     <div class="w" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-top: 16px; padding-bottom: 16px">
       <a href="#top" style="font-family: 'Caveat Brush', cursive; font-weight: 400; font-size: 32px; line-height: 1; color: #FF2A78">be my frenzy?</a>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+      <input type="checkbox" id="navToggle" class="nav-toggle-cb">
+      <label for="navToggle" class="nav-toggle" aria-label="Toggle menu">
+        <svg class="burger" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A0A12" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1A0A12" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </label>
+      <div class="nav-links">
         <a href="#events">Events</a>
         <a href="#giveaways">Giveaways</a>
         <a href="#design">Design</a>
@@ -384,7 +403,6 @@ section,footer{padding-top:32px!important;padding-bottom:32px!important;border-c
 
 </div>
 
-</div>
 
 <script>
 (function(){
