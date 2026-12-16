@@ -159,10 +159,11 @@ section,footer{padding-top:32px!important;padding-bottom:32px!important;border-c
 .fan .crest img{width:78%;height:auto;display:block}
 }
 @media (min-width:1025px){
-.hero{--sl:clamp(40px,5vw,90px)}
-.hero::before{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(46% + 3px);background:#1A0A12;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
-.hero-reel{position:relative;z-index:1;border-left:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%);padding-left:calc(12px + var(--sl) / 2)}
+.hero{--a:min(11vw,calc(46vw - 430px));--b:36px}
+.hero::before{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(46% + var(--b) + 3px);background:#1A0A12;clip-path:polygon(calc(var(--a) + var(--b)) 0,100% 0,100% 100%,0 100%)}
+.hero-reel{position:relative;z-index:1;border-left:0;margin-left:calc(var(--b) * -1);clip-path:polygon(calc(var(--a) + var(--b)) 0,100% 0,100% 100%,0 100%);padding-left:calc(var(--a) + var(--b))}
 }
+@media (min-width:1280px){.hero{--b:50px}}
 </style>
 
 </head>
@@ -414,7 +415,7 @@ section,footer{padding-top:32px!important;padding-bottom:32px!important;border-c
         </div>
         <div class="foot-col" style="display: flex; flex-direction: column; gap: 10px">
           <span style="font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #1A0A12">Shop</span>
-          <a class="flink" href="https://linktr.ee/bemyfrenzy">Fan merch</a>
+          <a class="flink" href="https://frenzy-events-shop.fourthwall.com/">Fan merch</a>
           <span style="font-size: 14px; color: #fff; opacity: .9">Ships anywhere in the U.S.</span>
         </div>
         <div class="foot-col" style="display: flex; flex-direction: column; gap: 10px">
