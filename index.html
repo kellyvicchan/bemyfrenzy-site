@@ -59,7 +59,7 @@ a{color:#D8125C}a:hover{color:#1A0A12}
 @keyframes reelUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 @keyframes reelDown{from{transform:translateY(-50%)}to{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.reel-col{animation:none}}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:6px}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:28px 28px;margin-top:6px}
 .soc{display:flex;align-items:center;gap:12px}
 .soc-l{font-size:15px;font-weight:800;color:#1A0A12;margin-right:4px}
 .sq{width:48px;height:48px;box-sizing:border-box;border:2px solid #1A0A12;border-radius:4px;background:#fff;display:inline-flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 #1A0A12;color:#1A0A12;transition:transform .12s ease,box-shadow .12s ease}
@@ -160,8 +160,8 @@ section,footer{padding-top:32px!important;padding-bottom:32px!important;border-c
 }
 @media (min-width:1025px){
 .hero{--sl:clamp(40px,5vw,90px)}
-.hero::before{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(46% + 3px);background:#1A0A12;clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%)}
-.hero-reel{position:relative;z-index:1;border-left:0;clip-path:polygon(0 0,100% 0,100% 100%,var(--sl) 100%);padding-left:calc(12px + var(--sl) / 2)}
+.hero::before{content:"";position:absolute;top:0;bottom:0;right:0;width:calc(46% + 3px);background:#1A0A12;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%)}
+.hero-reel{position:relative;z-index:1;border-left:0;clip-path:polygon(var(--sl) 0,100% 0,100% 100%,0 100%);padding-left:calc(12px + var(--sl) / 2)}
 }
 </style>
 
@@ -252,7 +252,7 @@ section,footer{padding-top:32px!important;padding-bottom:32px!important;border-c
     <img class="twk" src="./ab0ca7974d876fcd8aaaaf81d30029e7.png" alt="" aria-hidden="true" style="bottom: 10%; left: 6px; animation-delay: 0.8s; height: 20px; width: auto">
     <div class="w">
       <p class="kick">Event types</p>
-      <h2 class="h2">The moments fans show up for</h2>
+      <h2 class="h2">Moments fans show up for</h2>
       <p class="lede" style="margin-bottom: 30px">The kind of days where fans meet their concert crew, start group chats that keep going long after and bond over photocard pulls</p>
       <div class="cols">
         <div class="rule"><h3>Album launches</h3><p>Release week cupsleeve days and listening meetups</p></div>
