@@ -238,7 +238,7 @@ section,footer{padding-top:32px!important;padding-bottom:32px!important;border-c
 </style>
 <script id="db-js">document.addEventListener('DOMContentLoaded',function(){var LIMIT=15,lane='all',paid=false,open=false,rows=[].slice.call(document.querySelectorAll('.row')),sel=document.querySelector('.filters select'),more=document.querySelector('.more-wrap');
 function go(){var loc=sel.value,n=0,plain=lane=='all'&&loc=='all'&&!paid;rows.forEach(function(r){var locs=r.dataset.loc.split(' ');var ok=(lane=='all'||r.dataset.lane==lane)&&(loc=='all'||locs.indexOf(loc)>-1||(loc!='remote'&&locs.indexOf('anywhere')>-1))&&(!paid||r.dataset.paid=='1');if(ok)n++;r.style.display=ok&&(open||!plain||n<=LIMIT)?'':'none'});document.getElementById('n').textContent=n;document.querySelector('.none').hidden=n>0;more.hidden=!(plain&&!open&&n>LIMIT)}
-sel.addEventListener('change',go);document.addEventListener('click',function(e){var b=e.target.closest('.lane');if(b){lane=b.dataset.lane;document.querySelectorAll('.lane').forEach(function(x){x.classList.toggle('on',x===b)});go();return}if(e.target.closest('[data-paid].chip')){paid=!paid;e.target.closest('.chip').classList.toggle('on',paid);go();return}if(e.target.closest('#more')){open=true;go()}});go()});</script>
+var q=(location.search.match(/lane=(work|create|vend)/)||[])[1];if(q){lane=q;document.querySelectorAll('.lane').forEach(function(x){x.classList.toggle('on',x.dataset.lane==q)})}sel.addEventListener('change',go);document.addEventListener('click',function(e){var b=e.target.closest('.lane');if(b){lane=b.dataset.lane;document.querySelectorAll('.lane').forEach(function(x){x.classList.toggle('on',x===b)});go();return}if(e.target.closest('[data-paid].chip')){paid=!paid;e.target.closest('.chip').classList.toggle('on',paid);go();return}if(e.target.closest('#more')){open=true;go()}});go()});</script>
 </head>
 <body>
 <div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1A0A12; background: #FFF7FA; width: 100%; min-height: 100vh; display: flex; flex-direction: column">
@@ -255,7 +255,7 @@ sel.addEventListener('change',go);document.addEventListener('click',function(e){
       <div class="nav-links">
         <a href="/opportunities">Opportunities</a>
         <a href="/#giveaways">Giveaways</a>
-        <a href="/#events">Events</a>
+        <a href="/#events">Past work</a>
         <a href="/#community">Community</a>
         <a href="/#about">About</a>
         <a class="btn btn-pink" href="/#work" style="min-height: 42px; font-size: 13px; padding: 0 16px; color: #fff">Work with us</a>
@@ -267,8 +267,8 @@ sel.addEventListener('change',go);document.addEventListener('click',function(e){
     <header class="page-hd"><div class="w">
       <p class="kick">Open now · Updated Dec 18, 2026</p>
       <h1>Kpop opportunities</h1>
-      <p class="lede">Ways to work, create and vend in Kpop. Jobs, internships, volunteer roles, photography and creative gigs, auditions, performer calls and vendor tables, remote or in person across the U.S., Canada, the UK and Europe. Paid roles first</p>
-      <div class="lanes" role="group" aria-label="What are you looking for"><button class="lane on" type="button" data-lane="all">Everything</button><button class="lane" type="button" data-lane="work">Work</button><button class="lane" type="button" data-lane="create">Create</button><button class="lane" type="button" data-lane="vend">Vend</button></div>
+      <p class="lede">Kpop openings for job seekers, creatives and vendors. Jobs, internships, volunteer roles, photography and creative gigs, auditions, performer calls and vendor tables, remote or in person across the U.S., Canada, the UK and Europe. Paid roles first</p>
+      <div class="lanes" role="group" aria-label="What are you looking for"><button class="lane on" type="button" data-lane="all">Everything</button><button class="lane" type="button" data-lane="work">Work</button><button class="lane" type="button" data-lane="create">Creative</button><button class="lane" type="button" data-lane="vend">Vend</button></div>
       <div class="filters"><label>Location<select data-f="loc"><option value="all">Anywhere</option><option value="remote">Remote</option><option value="new-york-area">New York area</option><option value="los-angeles">Los Angeles</option><option value="rest-of-u-s">Rest of U.S.</option><option value="canada">Canada</option><option value="uk">UK</option><option value="europe">Europe</option></select></label><button class="chip" type="button" data-paid>Paid only</button><span class="count"><b id="n">35</b> open</span></div>
     </div></header>
     <section class="db"><div class="w">
