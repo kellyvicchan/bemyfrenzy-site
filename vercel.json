@@ -12,6 +12,11 @@
       ],
       "destination": "https://bemyfrenzy.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/guides/sponsor-a-kpop-giveaway",
+      "destination": "/#work",
+      "permanent": false
     }
   ],
   "headers": [
