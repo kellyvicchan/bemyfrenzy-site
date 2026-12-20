@@ -1,0 +1,510 @@
+{
+  "_about": "Details for paid job pages at /jobs. Keyed by the listing's link on the Frenzy Board without the utm query. A paid Work row on opportunities.html gets its own page only when it has an entry here. Run python3 scripts/build_jobs.py after every board edit. Write facts seen on the employer's own page only, in your own words. Copy rules apply (Kpop, no dashes, no colons or semicolons in visible text).",
+  "jobs": {
+    "https://kpexevents.com/crew/": {
+      "slug": "kpex-convention-crew-nyc",
+      "title": "Convention crew",
+      "org": "KPEX (Korean Pop Culture Expo)",
+      "orgUrl": "https://kpexevents.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["TEMPORARY"],
+      "typeText": "Paid crew for one event, May 29 to 31, 2027",
+      "locations": [{"city": "New York", "region": "NY", "country": "US", "place": "Javits Center"}],
+      "workplace": "On site at the Javits Center",
+      "pay": null,
+      "payText": "Paid for hours worked, rate not posted",
+      "summary": "KPEX is hiring paid onsite crew for its three day Kpop convention at the Javits Center in New York, May 29 to 31, 2027. Crew members work across the show floor, stages and fan areas.",
+      "duties": [
+        "Support panels, screenings and workshops",
+        "Help run concerts and autograph sessions",
+        "Work in the exhibit hall, food hall and Artist Alley"
+      ],
+      "requirements": [
+        "Be 18 or older when the event starts",
+        "Be eligible to work in the U.S. and complete employment paperwork"
+      ],
+      "notes": [
+        "Crew get a badge for all three days",
+        "Travel, lodging and parking are not covered",
+        "KPEX says applicants hear back by April 5"
+      ]
+    },
+    "https://kpexevents.com/interpreters/": {
+      "slug": "kpex-korean-english-interpreters-nyc",
+      "title": "Korean and English interpreters",
+      "org": "KPEX (Korean Pop Culture Expo)",
+      "orgUrl": "https://kpexevents.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["TEMPORARY"],
+      "typeText": "Paid roles for one event, May 29 to 31, 2027",
+      "locations": [{"city": "New York", "region": "NY", "country": "US", "place": "Javits Center"}],
+      "workplace": "On site at the Javits Center",
+      "pay": null,
+      "payText": "Paid, rate not posted",
+      "summary": "KPEX is hiring paid Korean and English interpreters for its Kpop convention at the Javits Center in New York, May 29 to 31, 2027. There are two roles, a stage panel interpreter and an escort interpreter who travels with guests.",
+      "duties": [
+        "Interpret for guests on stage panels and pass fan questions to them",
+        "Interpret at press interviews and special events when needed",
+        "Escort guests between events and backstage",
+        "Interpret at photo ops and autograph signings"
+      ],
+      "requirements": [
+        "Fluent Korean and English",
+        "TOPIK level 5 or higher for the stage role, or level 4 or higher for the escort role, or similar experience",
+        "A good understanding of Korean pop culture",
+        "Be 18 or older"
+      ],
+      "notes": [
+        "Interpreters get a weekend badge",
+        "Travel and housing are not provided",
+        "Interviews take place in March and April"
+      ]
+    },
+    "https://ats.rippling.com/hello82-careers/jobs/315ff106-711d-4ce1-92b6-79a5ad1618e5": {
+      "slug": "hello82-retail-marketing-associate-los-angeles",
+      "title": "Retail Marketing Associate",
+      "org": "hello82",
+      "orgUrl": "https://hello82.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": [],
+      "typeText": "Weekday schedule, 9:30 AM to 6:30 PM",
+      "locations": [{"city": "Los Angeles", "region": "CA", "country": "US"}],
+      "workplace": "On site at hello82 headquarters in Los Angeles",
+      "pay": {"min": 21.63, "max": 26.44, "unit": "HOUR"},
+      "payText": "$21.63 to $26.44 an hour",
+      "summary": "hello82, a Kpop label and distribution company, is hiring a Retail Marketing Associate at its Los Angeles headquarters to help run album and merch campaigns with big retail partners.",
+      "duties": [
+        "Plan and track retail campaign launches, deadlines and asset approvals",
+        "Work with retail partners such as Target, Walmart and Barnes and Noble on promo materials and in store events",
+        "Make, edit and schedule short social videos",
+        "Pull campaign data together for reports and keep project files organized"
+      ],
+      "requirements": [
+        "One to two years in marketing, social media, retail or project coordination, internships included",
+        "Hands on short video editing with tools like CapCut or Premiere Pro",
+        "Strong organization and attention to detail",
+        "Comfort with Google Workspace and Slack"
+      ],
+      "notes": []
+    },
+    "https://ats.rippling.com/hello82-careers/jobs/575648c1-27db-4ece-ba95-33fc59eded90": {
+      "slug": "hello82-distribution-operations-associate-anaheim",
+      "title": "Distribution Operations Associate",
+      "org": "hello82",
+      "orgUrl": "https://hello82.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": [],
+      "typeText": "Schedule flexibility, overtime and some weekends expected",
+      "locations": [{"city": "Anaheim", "region": "CA", "country": "US"}],
+      "workplace": "On site in Anaheim",
+      "pay": {"min": 40000, "max": 60000, "unit": "YEAR"},
+      "payText": "$40,000 to $60,000 a year",
+      "summary": "hello82 is hiring a Distribution Operations Associate in Anaheim to keep Kpop album and merch releases moving from warehouse to retailers. Conversational Korean is required.",
+      "duties": [
+        "Enter and maintain logistics data in Google Sheets, Shopify and shipping systems",
+        "Upload product details to Shopify and retail partner portals before launches",
+        "Coordinate shipments and fix problems with internal teams and logistics partners",
+        "Track upcoming releases so distribution plans are ready in time"
+      ],
+      "requirements": [
+        "About one year of relevant experience",
+        "Conversational Korean, with Kpop knowledge a plus",
+        "Detail oriented and comfortable with spreadsheets",
+        "A high school diploma or equivalent"
+      ],
+      "notes": []
+    },
+    "https://ats.rippling.com/hello82-careers/jobs/4a0c1428-9019-4f11-99b2-2a5f2256e4b5": {
+      "slug": "hello82-nyc-fan-space-community-manager",
+      "title": "NYC Fan Space Community Manager",
+      "org": "hello82",
+      "orgUrl": "https://hello82.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": [],
+      "typeText": "Daily hours 10:30 AM to 7:30 PM, weekends expected",
+      "locations": [{"city": "New York", "region": "NY", "country": "US"}],
+      "workplace": "On site at the hello82 fan space on Broadway in Manhattan",
+      "pay": {"min": 24, "max": 24, "unit": "HOUR"},
+      "payText": "$24 an hour",
+      "summary": "hello82 is hiring a manager to run its Kpop fan space in Manhattan, leading the store team and planning events that bring fans in.",
+      "duties": [
+        "Run day to day fan space operations with a focus on sales and repeat visits",
+        "Plan new events for the space",
+        "Lead and coach a team of about 10 staff",
+        "Track inventory and daily sales and report them to management"
+      ],
+      "requirements": [
+        "Two to three years of retail and management experience",
+        "Live in New York or be able to get there reliably",
+        "Comfort with Excel or Google Sheets and Shopify or a similar POS",
+        "A real interest in Kpop, with Korean a plus"
+      ],
+      "notes": []
+    },
+    "https://ats.rippling.com/hello82-careers/jobs/153dcd76-4240-4828-b234-012ecc8a9dac": {
+      "slug": "hello82-customer-experience-intern-los-angeles",
+      "title": "Customer Experience Intern",
+      "org": "hello82",
+      "orgUrl": "https://hello82.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["INTERN"],
+      "typeText": "Paid internship, three months",
+      "locations": [{"city": "Los Angeles", "region": "CA", "country": "US"}],
+      "workplace": "Hybrid, based at hello82 headquarters in Los Angeles",
+      "pay": {"min": 18.5, "max": 18.5, "unit": "HOUR"},
+      "payText": "$18.50 an hour",
+      "summary": "hello82 is hiring a paid Customer Experience Intern for three months, helping Kpop fans with orders from its Los Angeles headquarters on a hybrid schedule.",
+      "duties": [
+        "Answer customer questions through the help desk",
+        "Sort out order problems",
+        "Work with the customer team, other departments and shipping partners",
+        "Keep up with new releases and put together ad reports"
+      ],
+      "requirements": [
+        "Clear writing and communication",
+        "Customer service or retail experience, ideally a year",
+        "Comfort with Google Workspace and office tools",
+        "Studying toward a business related degree, with some weekend flexibility"
+      ],
+      "notes": []
+    },
+    "https://career.makestarcorp.com/job_posting/vbP6fYi2": {
+      "slug": "makestar-fansign-event-staff",
+      "title": "Fansign event staff",
+      "org": "MAKESTAR",
+      "orgUrl": null,
+      "datePosted": "2026-12-18",
+      "employmentType": ["PART_TIME"],
+      "typeText": "Part time, paid per event",
+      "locations": [
+        {"city": "New York", "region": "NY", "country": "US"},
+        {"city": "Los Angeles", "region": "CA", "country": "US"}
+      ],
+      "workplace": "On site at events in New York and Los Angeles",
+      "pay": null,
+      "payText": "Paid per event, rate not posted",
+      "summary": "MAKESTAR, a Kpop entertainment platform, hires part time staff to run fansign and fan events in New York and Los Angeles. Schedules are set event by event.",
+      "duties": [
+        "Set up fansign and fan events",
+        "Check in attendees and confirm who they are",
+        "Guide fans and keep lines moving",
+        "Coordinate with the team and venue staff on the day"
+      ],
+      "requirements": [
+        "English and Korean preferred",
+        "Concert, pop up or event experience helps",
+        "Punctual, with good communication",
+        "Comfortable standing for long periods at a fast pace"
+      ],
+      "notes": ["Evening and weekend availability may be needed", "MAKESTAR says it recruits on a rolling basis"]
+    },
+    "https://dive-studios.app.loxo.co/job/MzQ1NzEtOWQ0OGtvYjNxN3hvbmJiOA==": {
+      "slug": "dive-studios-account-executive-influencer-marketing-new-york",
+      "title": "Account Executive, Influencer Marketing",
+      "org": "DIVE Studios",
+      "orgUrl": null,
+      "datePosted": "2026-12-18",
+      "employmentType": [],
+      "typeText": "Experienced sales role",
+      "locations": [{"city": "New York", "region": "NY", "country": "US"}],
+      "workplace": "New York",
+      "pay": null,
+      "payText": "Not posted",
+      "summary": "DIVE Studios is hiring an Account Executive in New York to sell influencer and creator campaigns to brands, with a focus on Kpop and Korean culture.",
+      "duties": [
+        "Find brands and agencies that want creator campaigns",
+        "Manage client relationships and recommend talent led ideas",
+        "Sell sponsored content, product seeding and ambassador programs",
+        "Work with creative, production and talent teams to hit revenue goals"
+      ],
+      "requirements": [
+        "A bachelor's degree in marketing, communications, business or similar",
+        "Five or more years in influencer marketing, partnerships or digital media sales",
+        "Knowledge of the creator economy and Kpop and Korean culture",
+        "Strong pitching and negotiation"
+      ],
+      "notes": []
+    },
+    "https://www.kpop.exchange/pages/careers#sales": {
+      "slug": "kpop-exchange-sales-associate-aurora",
+      "title": "Sales Associate",
+      "org": "KPOP Exchange",
+      "orgUrl": "https://www.kpop.exchange/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["PART_TIME"],
+      "typeText": "15 to 30 hours a week, Wednesday to Sunday",
+      "locations": [{"city": "Aurora", "region": "CO", "country": "US"}],
+      "workplace": "On site at the Aurora store",
+      "pay": null,
+      "payText": "Not posted, with sales commission and an employee discount",
+      "summary": "KPOP Exchange is hiring a part time Sales Associate for its Kpop store in Aurora, Colorado, helping fans in store and making social content.",
+      "duties": [
+        "Recommend albums and merch to customers",
+        "Set up displays and keep the store looking good",
+        "Help make product videos for social media",
+        "Help with in store events and move stock from the warehouse"
+      ],
+      "requirements": [
+        "Retail or sales experience",
+        "Knowledge of music and collectibles, with Kpop a plus",
+        "Your own car and the ability to lift 40 pounds",
+        "Comfortable appearing in Reels and TikToks"
+      ],
+      "notes": ["Availability on weekends and holidays is needed"]
+    },
+    "https://www.kpop.exchange/pages/careers#operations": {
+      "slug": "kpop-exchange-operations-associate-denver",
+      "title": "Operations Associate",
+      "org": "KPOP Exchange",
+      "orgUrl": "https://www.kpop.exchange/",
+      "datePosted": "2026-12-18",
+      "employmentType": [],
+      "typeText": "Evenings, weekends and holidays at peak times",
+      "locations": [{"city": "Denver", "region": "CO", "country": "US"}],
+      "workplace": "On site in the Denver area",
+      "pay": null,
+      "payText": "Not posted, with commission and perks",
+      "summary": "KPOP Exchange is hiring an Operations Associate in the Denver area to ship Kpop orders to fans worldwide and keep inventory in order.",
+      "duties": [
+        "Pack and ship online and in store orders",
+        "Unpack shipments and manage inventory",
+        "Help with store merchandising and event setup",
+        "Make TikTok and Reels content about products"
+      ],
+      "requirements": [
+        "A year or more in office, retail or warehouse work with a customer focus",
+        "Organized and comfortable with inventory and shipping tools",
+        "A driver's license and reliable transportation",
+        "Live in the Denver area"
+      ],
+      "notes": []
+    },
+    "https://careers.kpopnara.com/jobs/f3411738-cfd5-48d5-a2c4-59a5590797ef": {
+      "slug": "kpop-nara-sales-associate-new-york",
+      "title": "Sales Associate",
+      "org": "Kpop Nara",
+      "orgUrl": "https://kpopnara.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["PART_TIME"],
+      "typeText": "Part time",
+      "locations": [{"city": "New York", "region": "NY", "country": "US"}],
+      "workplace": "On site at the New York store",
+      "pay": {"min": 18, "max": null, "unit": "HOUR"},
+      "payText": "From $18 an hour",
+      "summary": "Kpop Nara, a chain of Kpop merch stores, is hiring a part time Sales Associate in New York City.",
+      "duties": "KPOPNARA_ASSOCIATE",
+      "requirements": "KPOPNARA_REQ",
+      "notes": []
+    },
+    "https://careers.kpopnara.com/jobs/c74778b5-4f7a-4985-b269-272e842bffbd": {
+      "slug": "kpop-nara-seasonal-sales-associate-east-rutherford",
+      "title": "Seasonal Sales Associate",
+      "org": "Kpop Nara",
+      "orgUrl": "https://kpopnara.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["PART_TIME", "TEMPORARY"],
+      "typeText": "Part time, seasonal",
+      "locations": [{"city": "East Rutherford", "region": "NJ", "country": "US"}],
+      "workplace": "On site at the East Rutherford store",
+      "pay": {"min": 17.5, "max": null, "unit": "HOUR"},
+      "payText": "From $17.50 an hour",
+      "summary": "Kpop Nara is hiring a part time seasonal Sales Associate at its East Rutherford, New Jersey store.",
+      "duties": "KPOPNARA_ASSOCIATE",
+      "requirements": "KPOPNARA_REQ",
+      "notes": []
+    },
+    "https://careers.kpopnara.com/jobs/3ca5212e-7986-4d84-9e39-ca861aaaaba4": {
+      "slug": "kpop-nara-sales-associate-san-francisco",
+      "title": "Sales Associate",
+      "org": "Kpop Nara",
+      "orgUrl": "https://kpopnara.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["PART_TIME"],
+      "typeText": "Part time",
+      "locations": [{"city": "San Francisco", "region": "CA", "country": "US"}],
+      "workplace": "On site at the San Francisco store",
+      "pay": {"min": 20, "max": 22, "unit": "HOUR"},
+      "payText": "$20 to $22 an hour",
+      "summary": "Kpop Nara is hiring a part time Sales Associate at its San Francisco store.",
+      "duties": "KPOPNARA_ASSOCIATE",
+      "requirements": "KPOPNARA_REQ",
+      "notes": []
+    },
+    "https://careers.kpopnara.com/jobs/8b8eb757-ef4e-44f4-83fa-90550faa894d": {
+      "slug": "kpop-nara-shift-leader-boston",
+      "title": "Shift Leader",
+      "org": "Kpop Nara",
+      "orgUrl": "https://kpopnara.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["FULL_TIME"],
+      "typeText": "Full time",
+      "locations": [{"city": "Boston", "region": "MA", "country": "US"}],
+      "workplace": "On site at the Boston store",
+      "pay": {"min": 18, "max": 20, "unit": "HOUR"},
+      "payText": "$18 to $20 an hour",
+      "summary": "Kpop Nara is hiring a full time Shift Leader to run shifts at its Boston store.",
+      "duties": [
+        "Direct and support Sales Associates during your shift",
+        "Hand out tasks, watch the floor and handle customer concerns",
+        "Open and close the store and handle cash, stock and displays",
+        "Coordinate the team on release days and events and update the Store Leader"
+      ],
+      "requirements": [
+        "Leadership and clear communication",
+        "Problem solving and organization",
+        "Able to adapt when priorities change"
+      ],
+      "notes": []
+    },
+    "https://careers.kpopnara.com/jobs/f11c1c11-5901-4d06-baad-b81eaef7e36a": {
+      "slug": "kpop-nara-sales-associate-boston",
+      "title": "Sales Associate",
+      "org": "Kpop Nara",
+      "orgUrl": "https://kpopnara.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["PART_TIME"],
+      "typeText": "Part time",
+      "locations": [{"city": "Boston", "region": "MA", "country": "US"}],
+      "workplace": "On site at the Boston store",
+      "pay": {"min": 16, "max": 18, "unit": "HOUR"},
+      "payText": "$16 to $18 an hour",
+      "summary": "Kpop Nara is hiring a part time Sales Associate at its Boston store.",
+      "duties": "KPOPNARA_ASSOCIATE",
+      "requirements": "KPOPNARA_REQ",
+      "notes": []
+    },
+    "https://subkshop.com/pages/careers#marketing": {
+      "slug": "subk-shop-creative-digital-marketing-manager-garden-grove",
+      "title": "Creative and Digital Marketing Manager",
+      "org": "SubK Shop",
+      "orgUrl": "https://subkshop.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["FULL_TIME"],
+      "typeText": "Full time, hybrid",
+      "locations": [{"city": "Garden Grove", "region": "CA", "country": "US"}],
+      "workplace": "Hybrid, remote and on site in Garden Grove",
+      "pay": {"min": 30, "max": 35, "unit": "HOUR"},
+      "payText": "$30 to $35 an hour, depending on experience",
+      "summary": "SubK Shop, a Kpop album and merch store, is hiring a full time Creative and Digital Marketing Manager in Garden Grove, California, on a hybrid schedule.",
+      "duties": [
+        "Plan and run campaigns, email promotions and brand collabs, then measure them",
+        "Run social channels and make graphics, photos, short videos and copy",
+        "Keep the brand look consistent and manage the Shopify store",
+        "Track sales and engagement and report what to do next"
+      ],
+      "requirements": [
+        "Two or more years in marketing or ecommerce, or equal freelance work",
+        "Design skills in tools like Photoshop, Illustrator, Canva or Figma",
+        "Solid knowledge of Kpop, fandom culture and social trends",
+        "Able to juggle several projects on your own"
+      ],
+      "notes": ["Some work outside normal hours"]
+    },
+    "https://subkshop.com/pages/careers#warehouse": {
+      "slug": "subk-shop-warehouse-assistant-garden-grove",
+      "title": "Warehouse Assistant",
+      "org": "SubK Shop",
+      "orgUrl": "https://subkshop.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["PART_TIME", "TEMPORARY"],
+      "typeText": "Part time and seasonal, flexible hours",
+      "locations": [{"city": "Garden Grove", "region": "CA", "country": "US"}],
+      "workplace": "On site at the Garden Grove warehouse",
+      "pay": {"min": 18, "max": 18, "unit": "HOUR"},
+      "payText": "$18 an hour",
+      "summary": "SubK Shop is hiring part time seasonal Warehouse Assistants in Garden Grove, California, to pack and ship Kpop albums and merch.",
+      "duties": [
+        "Unload trucks and move stock into the warehouse",
+        "Pick albums and merch and check them for damage",
+        "Build boxes, pack orders and load them for delivery",
+        "Help managers and team leads as needed"
+      ],
+      "requirements": [
+        "Able to read and follow written work orders",
+        "Careful attention to detail",
+        "Able to lift boxes and stand or walk up to eight hours",
+        "Be 18 or older and authorized to work in the U.S."
+      ],
+      "notes": []
+    },
+    "https://www.qu-entertainment.com/career": {
+      "slug": "qu-entertainment-marketing-influencer-relations-assistant-munich",
+      "title": "Marketing and Influencer Relations Assistant",
+      "org": "Q:U Entertainment",
+      "orgUrl": "https://www.qu-entertainment.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["PART_TIME"],
+      "typeText": "Part time minijob",
+      "locations": [{"city": "Munich", "region": "Bavaria", "country": "DE"}],
+      "workplace": "Munich",
+      "pay": null,
+      "payText": "Paid minijob, rate not posted",
+      "summary": "Q:U Entertainment, a Munich concert agency that brings Kpop acts to Europe, is hiring a part time assistant for marketing and influencer work.",
+      "duties": [
+        "Help promote upcoming shows",
+        "Coordinate collaborations with influencers",
+        "Keep in touch with creators"
+      ],
+      "requirements": [],
+      "notes": ["Apply by email with a short note about yourself and how you would like to help"]
+    },
+    "https://umusic.wd5.myworkdayjobs.com/en-US/UMGUS/details/Manager--Digital-Strategy--North-America_UMG-27703": {
+      "slug": "virgin-music-group-manager-digital-strategy-los-angeles",
+      "title": "Manager, Digital Strategy, North America",
+      "org": "Virgin Music Group",
+      "orgUrl": null,
+      "datePosted": "2026-12-20",
+      "employmentType": ["FULL_TIME"],
+      "typeText": "Full time",
+      "locations": [{"city": "Los Angeles", "region": "CA", "country": "US", "place": "Hollywood office"}],
+      "workplace": "Hollywood office",
+      "pay": {"min": 49410, "max": 75000, "unit": "YEAR"},
+      "payText": "$49,410 to $75,000 a year",
+      "summary": "Virgin Music Group, part of Universal Music Group, is hiring a Manager of Digital Strategy for North America in Hollywood. The role covers digital campaigns for a roster that includes Kpop artists.",
+      "duties": [
+        "Lead digital marketing partnerships, promotions and new ideas",
+        "Work with social, gaming and new digital platforms",
+        "Find partnership opportunities for the label's artists and catalog"
+      ],
+      "requirements": [],
+      "notes": []
+    },
+    "https://playbill.com/job/kpop-demon-hunters-golden-world-tour-is-seeking-dancers-specialty-performers-martial-artists/c867d9b5-7aee-4544-b937-070c9e706ddb": {
+      "slug": "kpop-demon-hunters-tour-dancers-martial-artists",
+      "title": "Dancers and martial artists, Golden World Tour",
+      "org": "AEG Presents",
+      "orgUrl": "https://www.aegpresents.com/",
+      "datePosted": "2026-12-18",
+      "employmentType": ["TEMPORARY"],
+      "typeText": "Non union tour contract, April 1 to October 23, 2027",
+      "locations": [{"city": "Los Angeles", "region": "CA", "country": "US"}],
+      "workplace": "Casting out of Los Angeles, then touring",
+      "pay": {"min": 2000, "max": 2000, "unit": "WEEK"},
+      "payText": "$2,000 a week",
+      "summary": "Netflix and AEG Presents are casting dancers and martial artists for the KPop Demon Hunters Golden World Tour, an arena show of the film's music that opens June 5, 2027 in Baltimore and plays North America, the UK and Europe.",
+      "duties": [
+        "Perform in an arena tour across 2027 and 2028",
+        "Roles for hip hop and versatile dancers, aerial and specialty dancers and martial artists",
+        "Parkour, stunt and aerial skills are a plus"
+      ],
+      "requirements": [
+        "Dancers have a height minimum of 5 ft 7 in for male identifying and 5 ft 4 in for female identifying performers",
+        "No height minimum for martial artists"
+      ],
+      "notes": ["Rehearsals start April 1", "Apply through the casting links on the posting, one for dancers and one for martial artists"]
+    }
+  },
+  "shared": {
+    "KPOPNARA_ASSOCIATE": [
+      "Help customers find albums and merch and answer product questions",
+      "Ring up sales and follow cash and promo procedures",
+      "Receive and stock new merchandise and keep displays neat",
+      "Help open and close the store and support social content"
+    ],
+    "KPOPNARA_REQ": [
+      "Clear communication and attention to detail",
+      "Reliable and good on a team",
+      "Interest in new releases and fan events"
+    ]
+  }
+}
