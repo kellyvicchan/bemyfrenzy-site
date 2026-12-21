@@ -264,7 +264,20 @@ section,footer{padding-top:32px!important;padding-bottom:32px!important;border-c
   </main>
 
   <!-- FOOTER -->
-  <footer class="foot" style="background: #FF2A78; color: #fff; padding: 52px 0 36px; border-top: 2px solid #1A0A12">
+  <!--fz-signup--><section class="fz-signup" aria-label="Email signup"><style>
+.fz-signup{padding:40px 0;background:#FFF7FA;border-top:2px solid #1A0A12}
+.fz-signup .fz-in{max-width:1160px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.fz-form{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin:0;padding:16px 18px;background:#C9FF33;border:2px solid #1A0A12;border-radius:4px;box-shadow:4px 4px 0 #1A0A12;box-sizing:border-box}
+.fz-form .s-txt{flex:1 1 240px;display:flex;flex-direction:column;gap:2px;color:#1A0A12}
+.fz-form .s-txt b{font-size:18px;font-weight:800}
+.fz-form .s-txt span{font-size:14px;font-weight:600}
+.fz-form input[type=email]{font:inherit;font-size:15px;width:auto;height:46px;flex:1 1 200px;min-width:0;margin:0;padding:0 12px;border:2px solid #1A0A12;border-radius:4px;background:#fff;color:#1A0A12;box-sizing:border-box;accent-color:auto}
+.fz-form button{font:inherit;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;height:46px;padding:0 18px;background:#FF2A78;color:#fff;border:2px solid #1A0A12;border-radius:4px;cursor:pointer}
+.fz-form .s-msg{flex-basis:100%;margin:0;font-size:14px;font-weight:800;color:#1A0A12}
+.fz-form .s-msg:empty{display:none}
+.fz-form.done input,.fz-form.done button,.fz-form.done .s-txt span{display:none}
+</style><div class="fz-in"><form class="fz-form" action="https://bemyfrenzy.substack.com/api/v1/free?nojs=true" method="post" novalidate><div class="s-txt"><b>Get new Kpop listings by email</b><span>New and hot listings from the Frenzy Board, one email a week at most</span></div><input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button type="submit">Subscribe</button><p class="s-msg" role="status" aria-live="polite"></p></form></div><script>(function(){document.querySelectorAll("form.fz-form").forEach(function(f){if(f.dataset.ok)return;f.dataset.ok=1;var m=f.querySelector(".s-msg"),i=f.querySelector("input"),b=f.querySelector("button");f.addEventListener("submit",function(e){e.preventDefault();var v=(i.value||"").trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent="Add a full email address, like you@gmail.com";i.focus();return}b.disabled=true;b.textContent="Adding";m.textContent="";var d=new URLSearchParams();d.append("email",v);d.append("first_url",location.href);d.append("current_url",location.href);d.append("source","bemyfrenzy-site");fetch(f.action,{method:"POST",mode:"no-cors",body:d}).then(function(){f.classList.add("done");f.querySelector(".s-txt b").textContent="You\u2019re in!";m.textContent="Check your inbox for a welcome email from BeMyFrenzy. If it isn\u2019t there in a few minutes, check spam or Promotions";try{window.va&&window.va("event",{name:"Email signup"})}catch(x){}}).catch(function(){b.disabled=false;b.textContent="Subscribe";m.textContent="That didn\u2019t go through. Check your connection and try again"})})})})();</script></section><!--/fz-signup-->
+<footer class="foot" style="background: #FF2A78; color: #fff; padding: 52px 0 36px; border-top: 2px solid #1A0A12">
     <div class="w">
       <div class="foot-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 32px">
         <div class="foot-brand" style="display: flex; flex-direction: column; gap: 10px">
