@@ -147,7 +147,7 @@ def json_ld(job, url, valid):
         posting["baseSalary"] = {"@type": "MonetaryAmount", "currency": cur, "value": value}
     graph = [
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Be My Frenzy", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "BeMyFrenzy", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "The Frenzy Board", "item": SITE + "/opportunities"},
             {"@type": "ListItem", "position": 3, "name": "Paid Kpop jobs", "item": SITE + "/jobs"},
             {"@type": "ListItem", "position": 4, "name": f'{job["title"]} at {job["org"]}', "item": url},
@@ -165,7 +165,7 @@ def head(title, desc, url, og_type="website"):
         f'<meta name="description" content="{esc(desc)}">',
         f'<link rel="canonical" href="{url}">',
         f'<meta property="og:type" content="{og_type}">',
-        '<meta property="og:site_name" content="Be My Frenzy">',
+        '<meta property="og:site_name" content="BeMyFrenzy">',
         f'<meta property="og:title" content="{esc(title)}">',
         f'<meta property="og:description" content="{esc(desc)}">',
         f'<meta property="og:url" content="{url}">',
@@ -195,7 +195,7 @@ JOB_CSS = """<style>
 def job_page(shell, job, row, url, valid):
     title_full = f'{job["title"]} at {job["org"]}'
     place = place_text(job)
-    desc = f'{job["title"]} at {job["org"]} in {place}. {job["payText"]}. Listed on the Frenzy Board by Be My Frenzy'
+    desc = f'{job["title"]} at {job["org"]} in {place}. {job["payText"]}. Listed on the Frenzy Board by BeMyFrenzy'
     deadline_text = fmt_date(valid) if valid else "Rolling, apply soon"
     lists = ""
     if job["duties"]:
@@ -206,7 +206,7 @@ def job_page(shell, job, row, url, valid):
         lists += "<h2>Good to know</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in job["notes"]) + "</ul>"
     main = f"""<main style="flex: 1 0 auto">
     <header class="page-hd"><div class="w">
-      <p class="crumb"><a href="/">Be My Frenzy</a> · <a href="/opportunities">Frenzy Board</a> · <a href="/jobs">Paid jobs</a></p>
+      <p class="crumb"><a href="/">BeMyFrenzy</a> · <a href="/opportunities">Frenzy Board</a> · <a href="/jobs">Paid jobs</a></p>
       <h1>{esc(title_full)}</h1>
       <p class="lede">{esc(job["summary"])}</p>
       <div class="facts">
@@ -216,28 +216,28 @@ def job_page(shell, job, row, url, valid):
         <div><b>Apply by</b>{esc(deadline_text)}</div>
       </div>
       <div class="apply"><a class="btn btn-pink" href="{esc(apply_url(row["href"]))}" rel="noopener">Apply on the {esc(job["org"])} site</a></div>
-      <p class="fine">Be My Frenzy lists this role and does not hire for it. Details were checked on the employer's own page, which has the final word</p>
+      <p class="fine">BeMyFrenzy lists this role and does not hire for it. Details were checked on the employer's own page, which has the final word</p>
     </div></header>
     <article><div class="w"><div class="prose">
       {lists}
       <p class="more">Listed {esc(fmt_date(dt.date.fromisoformat(job["datePosted"])))}. See more <a href="/jobs">paid Kpop jobs</a> or every opening on the <a href="/opportunities">Frenzy Board</a></p>
     </div></div></article>
   </main>"""
-    return (shell.replace("{{HEAD}}", head(f"{title_full} | Be My Frenzy", desc, url))
+    return (shell.replace("{{HEAD}}", head(f"{title_full} | BeMyFrenzy", desc, url))
                  .replace("{{LD}}", JOB_CSS + "\n" + json_ld(job, url, valid))
                  .replace("{{MAIN}}", main))
 
 
 def index_page(shell, built):
     url = SITE + "/jobs"
-    title = "Paid Kpop jobs | Be My Frenzy"
-    desc = "Paid Kpop jobs and internships from the Frenzy Board, with pay, location and how to apply. Checked every week by Be My Frenzy"
+    title = "Paid Kpop jobs | BeMyFrenzy"
+    desc = "Paid Kpop jobs and internships from the Frenzy Board, with pay, location and how to apply. Checked every week by BeMyFrenzy"
     items = "".join(
         f'<li><a href="/jobs/{j["slug"]}">{esc(j["title"])} at {esc(j["org"])}</a>'
         f'<span>{esc(place_text(j))} · {esc(j["payText"])}</span></li>' for j, _ in built)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Be My Frenzy", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 1, "name": "BeMyFrenzy", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "The Frenzy Board", "item": SITE + "/opportunities"},
             {"@type": "ListItem", "position": 3, "name": "Paid Kpop jobs", "item": url}]},
         {"@type": "CollectionPage", "@id": url, "url": url, "name": "Paid Kpop jobs",
@@ -247,7 +247,7 @@ def index_page(shell, built):
              for i, (j, _) in enumerate(built)]}}]}
     main = f"""<main style="flex: 1 0 auto">
     <header class="page-hd"><div class="w">
-      <p class="crumb"><a href="/">Be My Frenzy</a> · <a href="/opportunities">Frenzy Board</a></p>
+      <p class="crumb"><a href="/">BeMyFrenzy</a> · <a href="/opportunities">Frenzy Board</a></p>
       <h1>Paid Kpop jobs</h1>
       <p class="lede">The paid jobs and internships on the Frenzy Board, each with pay, location and a link to apply on the employer's own site. Volunteer roles, creative calls and vendor tables are on the <a href="/opportunities">full board</a></p>
     </div></header>
