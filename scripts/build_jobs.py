@@ -259,12 +259,8 @@ def index_page(shell, built):
 
 
 def update_board_link(src, count):
-    link = (f'{LINK_START}<p class="jobs-link" style="margin:14px 0 0;font-size:15px;font-weight:800">'
-            f'<a href="/jobs">Pay and details for {count} paid jobs</a></p>{LINK_END}')
-    if LINK_START in src:
-        return re.sub(re.escape(LINK_START) + ".*?" + re.escape(LINK_END), link, src, flags=re.S)
-    anchor = re.search(r'(<p class="lede">.*?</p>)', src, re.S)
-    return src[:anchor.end()] + "\n      " + link + src[anchor.end():]
+    # Kelly, Dec 21: no text links under the board header. Remove any old one and add nothing.
+    return re.sub(r"\s*" + re.escape(LINK_START) + ".*?" + re.escape(LINK_END), "", src, flags=re.S)
 
 
 def update_sitemap(src, slugs, today):
