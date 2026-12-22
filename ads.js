@@ -4,8 +4,8 @@
 (function () {
   var CLIENT = 'ca-pub-9644831272799400';
   var SLOTS = {
-    home:  { slot: '', format: 'auto' },                       // display unit, homepage
-    board: { slot: '', format: 'fluid', layoutKey: '' }        // in-feed unit, Frenzy Board
+    home:  { slot: '4328349430', format: 'auto' },                                  // "Homepage banner" display unit
+    board: { slot: '3610164135', format: 'fluid', layoutKey: '-gw-3+1f-3d+2z' }     // "Frenzy Board in-feed" unit
   };
   var BOARD_AFTER = 10;       // show the board ad after this many visible listings
 
@@ -18,7 +18,19 @@
   s.async = true;
   s.crossOrigin = 'anonymous';
   s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
+  s.onerror = function () { live.forEach(function (el) { el.classList.remove('ad-on'); }); };  // ad blocker or network error
   document.head.appendChild(s);
+
+  /* Hide a spot (label included) when Google has no ad for it, or never answers */
+  function watch(el, ins) {
+    function check() {
+      var st = ins.getAttribute('data-ad-status');
+      if (st === 'unfilled') el.classList.remove('ad-on');
+      return !!st;
+    }
+    new MutationObserver(check).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+    setTimeout(function () { if (!check() && !ins.querySelector('iframe')) el.classList.remove('ad-on'); }, 10000);
+  }
 
   live.forEach(function (el) {
     var c = SLOTS[el.dataset.slot];
@@ -32,11 +44,13 @@
     if (c.format === 'auto') ins.setAttribute('data-full-width-responsive', 'true');
     (el.querySelector('.ad-box') || el).appendChild(ins);
     el.classList.add('ad-on');
+    watch(el, ins);
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
   });
 
   /* Keep the board ad after the Nth visible listing as filters change */
-  var feed = document.querySelector('.ad-slot.ad-on[data-slot="board"]');
+  var feed = document.querySelector('.ad-slot[data-slot="board"]');
+  if (!feed || !feed.querySelector('ins.adsbygoogle')) return;
   var list = feed && feed.parentNode;
   if (!list) return;
   function place() {
