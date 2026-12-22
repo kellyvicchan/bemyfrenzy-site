@@ -2416,8 +2416,6 @@
    "org": "Universal Music Group",
    "orgUrl": "https://www.universalmusic.com/",
    "datePosted": "2026-12-21",
-   "where": "On site in New York",
-   "kind": "Paid internship",
    "summary": "Universal Music Group's 2027 summer internship includes a Republic Records role on the Artist and Label Partnerships team, supporting the distribution and Kpop business.",
    "duties": [
     "Help come up with and support marketing and digital campaigns for the distribution and Kpop business",
@@ -2429,24 +2427,27 @@
     "Basic Photoshop or similar skills are a plus"
    ],
    "notes": [
-    "UMG lists pay of $15 to $20 an hour for the program",
     "One application covers many UMG internships, so choose the Republic Records Artist and Label Partnerships role",
     "UMG reviews applications in early spring 2027"
    ],
-   "facts": [
-    [
-     "Pay",
-     "$15 to $20 an hour"
-    ],
-    [
-     "Where",
-     "New York, on site"
-    ],
-    [
-     "Dates",
-     "June 14 to Aug 20, 2027"
-    ]
-   ]
+   "employmentType": [
+    "INTERN"
+   ],
+   "typeText": "Summer internship, June 14 to Aug 20, 2027",
+   "locations": [
+    {
+     "city": "New York",
+     "region": "NY",
+     "country": "US"
+    }
+   ],
+   "workplace": "On site in New York",
+   "pay": {
+    "min": 15,
+    "max": 20,
+    "unit": "HOUR"
+   },
+   "payText": "$15 to $20 an hour"
   },
   "https://koreasociety.org/about-us/internships-careers#internships": {
    "slug": "korea-society-internships-nyc",
