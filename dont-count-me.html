@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Don't count my visits | BeMyFrenzy</title>
+<script>try{if(!/[?&]undo=1/.test(location.search))localStorage.setItem("va-disable","1")}catch(x){}</script>
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:#ff2678;color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+.card{max-width:420px}
+h1{font-size:28px;margin:0 0 12px}
+p{font-size:16px;line-height:1.5;margin:0 0 20px}
+a,button{display:inline-block;background:#c6ff1a;color:#1a1a1a;border:0;border-radius:999px;padding:12px 22px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;margin:4px}
+button{background:#fff}
+</style>
+</head>
+<body>
+<div class="card">
+<h1 id="t">This browser won't be counted</h1>
+<p id="m">Your visits to bemyfrenzy.com from this browser no longer show up in analytics. Open this page once on each phone and browser you use.</p>
+<a href="/">Go to BeMyFrenzy</a>
+<button id="u" type="button">Count me again</button>
+</div>
+<script>
+(function(){
+  function show(){
+    var off=false;try{off=!!localStorage.getItem("va-disable")}catch(x){}
+    document.getElementById("t").textContent=off?"This browser won't be counted":"This browser is counted again";
+    document.getElementById("m").textContent=off?"Your visits to bemyfrenzy.com from this browser no longer show up in analytics. Open this page once on each phone and browser you use.":"Your visits from this browser show up in analytics again.";
+    document.getElementById("u").style.display=off?"inline-block":"none";
+  }
+  document.getElementById("u").addEventListener("click",function(){try{localStorage.removeItem("va-disable")}catch(x){}show()});
+  show();
+})();
+</script>
+</body>
+</html>
