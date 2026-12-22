@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""Build one page per paid job on the Frenzy Board, with Google JobPosting markup.
+"""Build one page per listing on the Frenzy Board.
 
 Run from the repo root after every edit to opportunities.html:
     python3 scripts/build_jobs.py
 
 What it does
-- Reads the rows on opportunities.html. A row gets a job page when it is marked
-  paid (data-paid="1") and has an entry in jobs/data.json.
-- Writes jobs/<slug>.html for each. On the board, that row then links to its
-  job page (the employer link moves to data-apply and becomes the page's Apply
-  button). Rows without a page keep linking straight to the employer.
-- /jobs redirects to the board (vercel.json), so there is one list of openings.
-- Deletes job pages whose row is gone or whose deadline has passed, so no
-  expired job markup stays live.
-- Keeps the /jobs/<slug> URLs in sitemap.xml in step.
+- Reads the rows on opportunities.html and finds each row's entry in jobs/data.json.
+- Paid rows (data-paid="1") get jobs/<slug>.html with Google JobPosting markup.
+  Every other row (volunteer roles, auditions, creator calls, vendor tables) gets
+  listings/<slug>.html with the deadline, what it is, requirements and things to
+  keep in mind, and no job markup.
+- On the board, a row with a page links to it (the organizer link moves to
+  data-apply and becomes the page's Apply button). Rows without a page keep
+  linking straight to the organizer, and the build lists them so they get an entry.
+- /jobs and /listings redirect to the board (vercel.json), so there is one list.
+- Deletes pages whose row is gone, whose deadline has passed, or whose event
+  date (until) has passed, so nothing expired stays live.
+- Keeps the /jobs/<slug> and /listings/<slug> URLs in sitemap.xml in step.
 
 Pass --check to only report what would change and exit 1 if files are stale.
 """
@@ -59,7 +62,7 @@ def board_rows(src):
         title = re.sub(r"<i[^>]*>.*?</i>", "", title.group(1) if title else "").strip()
         rows.append({
             "href": html.unescape(href),
-            "base": html.unescape(href).split("?")[0],
+            "base": strip_utm(html.unescape(href)),
             "lane": lane.group(1) if lane else "",
             "paid": paid.group(1) if paid else "0",
             "title": html.unescape(title),
@@ -68,12 +71,18 @@ def board_rows(src):
     return rows
 
 
+def strip_utm(href):
+    base, _, query = href.partition("?")
+    keep = [q for q in query.split("&") if q and not q.startswith("utm_")]
+    return base + ("?" + "&".join(keep) if keep else "")
+
+
 def find_entry(row, jobs):
     cands = [(k, v) for k, v in jobs.items() if k.split("#")[0] == row["base"]]
     if len(cands) == 1:
         return cands[0][1]
     for _, v in cands:
-        if v["title"].lower() == row["title"].lower():
+        if v.get("rowTitle", v["title"]).lower() == row["title"].lower():
             return v
     return None
 
@@ -207,7 +216,7 @@ def job_page(shell, job, row, url, valid):
     if job["requirements"]:
         lists += "<h2>What they look for</h2><ul>" + "".join(f"<li>{esc(r)}</li>" for r in job["requirements"]) + "</ul>"
     if job["notes"]:
-        lists += "<h2>Good to know</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in job["notes"]) + "</ul>"
+        lists += "<h2>Things to keep in mind</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in job["notes"]) + "</ul>"
     main = f"""<main style="flex: 1 0 auto">
     <header class="page-hd"><div class="w">
       <p class="crumb"><a href="/">BeMyFrenzy</a> · <a href="/opportunities">Frenzy Board</a></p>
@@ -229,6 +238,61 @@ def job_page(shell, job, row, url, valid):
   </main>"""
     return (shell.replace("{{HEAD}}", head(f"{title_full} | BeMyFrenzy", desc, url))
                  .replace("{{LD}}", JOB_CSS + "\n" + json_ld(job, url, valid))
+                 .replace("{{MAIN}}", main))
+
+
+LANE_NAME = {"work": "Jobs and internships", "create": "Creative calls", "vend": "Vendor tables"}
+
+
+def listing_ld(job, url):
+    graph = [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "BeMyFrenzy", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "The Frenzy Board", "item": SITE + "/opportunities"},
+            {"@type": "ListItem", "position": 3, "name": f'{job["title"]} from {job["org"]}', "item": url},
+        ]},
+        {"@type": "WebPage", "@id": url, "url": url, "name": f'{job["title"]} from {job["org"]}',
+         "description": job["summary"], "datePublished": job["datePosted"],
+         "isPartOf": {"@id": SITE + "/#site"}, "publisher": ORG_REF},
+    ]
+    return ('<script type="application/ld+json">'
+            + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
+            + "</script>")
+
+
+def listing_page(shell, job, row, url, valid):
+    title_full = f'{job["title"]} from {job["org"]}'
+    if valid:
+        deadline_text = fmt_date(valid)
+    else:
+        deadline_text = job.get("deadlineText", "Rolling, apply soon")
+    desc = f'{job["title"]} from {job["org"]}, {job["where"]}. Apply by {deadline_text}. Listed on the Frenzy Board by BeMyFrenzy'
+    facts = "".join(f"<div><b>{esc(k)}</b>{esc(v)}</div>" for k, v in job["facts"])
+    facts += f"<div><b>Apply by</b>{esc(deadline_text)}</div>"
+    lists = ""
+    if job["duties"]:
+        lists += "<h2>What it is</h2><ul>" + "".join(f"<li>{esc(d)}</li>" for d in job["duties"]) + "</ul>"
+    if job["requirements"]:
+        lists += "<h2>Requirements</h2><ul>" + "".join(f"<li>{esc(r)}</li>" for r in job["requirements"]) + "</ul>"
+    if job["notes"]:
+        lists += "<h2>Things to keep in mind</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in job["notes"]) + "</ul>"
+    go = "Apply on the organizer's page" if not row["href"].startswith("https://x.com") else "Open the post on X"
+    main = f"""<main style="flex: 1 0 auto">
+    <header class="page-hd"><div class="w">
+      <p class="crumb"><a href="/">BeMyFrenzy</a> · <a href="/opportunities">Frenzy Board</a> · {esc(LANE_NAME.get(row["lane"], "Listings"))}</p>
+      <h1>{esc(title_full)}</h1>
+      <p class="lede">{esc(job["summary"])}</p>
+      <div class="facts">{facts}</div>
+      <div class="apply"><a class="btn btn-pink" href="{esc(apply_url(row["href"]))}" rel="noopener">{esc(go)}</a></div>
+      <p class="fine">BeMyFrenzy lists this and is not the organizer. Details were checked on the organizer's own page, which has the final word</p>
+    </div></header>
+    <article><div class="w"><div class="prose">
+      {lists}
+      <p class="more">Listed {esc(fmt_date(dt.date.fromisoformat(job["datePosted"])))}. <a href="/opportunities">Back to everything on the Frenzy Board</a></p>
+    </div></div></article>
+  </main>"""
+    return (shell.replace("{{HEAD}}", head(f"{title_full} | BeMyFrenzy", desc, url))
+                 .replace("{{LD}}", JOB_CSS + "\n" + listing_ld(job, url))
                  .replace("{{MAIN}}", main))
 
 
@@ -273,12 +337,26 @@ def update_board_rows(src, slug_for):
         attrs = attrs.replace(am.group(0), "") if am else attrs
         title = re.search(r"<b>(.*?)</b>", body, re.S)
         title = html.unescape(re.sub(r"<i[^>]*>.*?</i>", "", title.group(1) if title else "").strip())
-        slug = slug_for.get((html.unescape(employer), title))
-        if slug:
-            return f'<a class="row" href="/jobs/{slug}" data-apply="{employer}"{attrs}>{body}</a>'
+        path = slug_for.get((html.unescape(employer), title))
+        if path:
+            return f'<a class="row" href="{path}" data-apply="{employer}"{attrs}>{body}</a>'
         return f'<a class="row" href="{employer}"{attrs}>{body}</a>'
 
-    return pat.sub(fix, src)
+    src = pat.sub(fix, src)
+    # the board's ItemList points at our pages where they exist, in row order
+    ld = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', src, re.S)
+    if ld:
+        data = json.loads(ld.group(2))
+        rows = board_rows(src)
+        for node in data.get("@graph", []):
+            items = node.get("mainEntity", {}).get("itemListElement") if isinstance(node.get("mainEntity"), dict) else None
+            if items and len(items) == len(rows):
+                for item, row in zip(items, rows):
+                    path = slug_for.get((row["href"], row["title"]))
+                    item["url"] = SITE + path if path else row["base"]
+        new = json.dumps(data, ensure_ascii=False)
+        src = src[:ld.start(2)] + new + src[ld.end(2):]
+    return src
 
 
 def update_board_link(src, count):
@@ -286,9 +364,9 @@ def update_board_link(src, count):
     return re.sub(r"\s*" + re.escape(LINK_START) + ".*?" + re.escape(LINK_END), "", src, flags=re.S)
 
 
-def update_sitemap(src, slugs, today):
-    src = re.sub(r"\s*<url><loc>https://bemyfrenzy\.com/jobs[^<]*</loc>.*?</url>", "", src, flags=re.S)
-    entries = [f"  <url><loc>{SITE}/jobs/{s}</loc><lastmod>{today}</lastmod><priority>0.6</priority></url>" for s in slugs]
+def update_sitemap(src, paths, today):
+    src = re.sub(r"\s*<url><loc>https://bemyfrenzy\.com/(jobs|listings)[^<]*</loc>.*?</url>", "", src, flags=re.S)
+    entries = [f"  <url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod><priority>0.6</priority></url>" for p in paths]
     return src.replace("</urlset>", "\n".join(entries) + "\n</urlset>")
 
 
@@ -300,16 +378,16 @@ def main():
     shell = read("scripts/job_shell.html")
     board = read("opportunities.html")
 
-    built, skipped = [], []
+    built, skipped, slugs = [], [], set()
     for row in board_rows(board):
-        if row["paid"] != "1":
-            continue
         entry = find_entry(row, jobs)
         if not entry:
-            if row["lane"] == "work":
-                skipped.append(f'{row["title"]} (no entry in jobs/data.json)')
+            skipped.append(f'{row["title"]} (no entry in jobs/data.json)')
             continue
         job = dict(entry)
+        if job["slug"] in slugs:
+            skipped.append(f'{row["title"]} (slug {job["slug"]} already used, add a #name key with rowTitle)')
+            continue
         for key in ("duties", "requirements"):
             if isinstance(job[key], str):
                 job[key] = shared[job[key]]
@@ -317,23 +395,30 @@ def main():
         if valid and valid < today:
             skipped.append(f'{row["title"]} (deadline passed)')
             continue
-        built.append((job, (row, valid)))
+        if job.get("until") and dt.date.fromisoformat(job["until"]) < today:
+            skipped.append(f'{row["title"]} (event date passed)')
+            continue
+        is_job = row["paid"] == "1" and "locations" in job
+        slugs.add(job["slug"])
+        built.append((job, (row, valid, ("/jobs/" if is_job else "/listings/") + job["slug"])))
 
     outputs = {}
-    for job, (row, valid) in built:
-        url = f'{SITE}/jobs/{job["slug"]}'
-        outputs[f'jobs/{job["slug"]}.html'] = job_page(shell, job, row, url, valid)
-    slug_for = {(row["href"], row["title"]): job["slug"] for job, (row, _) in built}
+    for job, (row, valid, path) in built:
+        url = SITE + path
+        page = job_page if path.startswith("/jobs/") else listing_page
+        outputs[path.lstrip("/") + ".html"] = page(shell, job, row, url, valid)
+    slug_for = {(row["href"], row["title"]): path for job, (row, _, path) in built}
     outputs["opportunities.html"] = update_board_rows(update_board_link(board, len(built)), slug_for)
     sitemap = read("sitemap.xml")
-    new_sitemap = update_sitemap(sitemap, [j["slug"] for j, _ in built], today.isoformat())
+    new_sitemap = update_sitemap(sitemap, [path for _, (_, _, path) in built], today.isoformat())
     # only bump lastmod when the set of job URLs changes
     if re.sub(r"<lastmod>[^<]*</lastmod>", "", new_sitemap) != re.sub(r"<lastmod>[^<]*</lastmod>", "", sitemap):
         outputs["sitemap.xml"] = new_sitemap
 
     keep = set(outputs)
-    stale = [f"jobs/{f}" for f in os.listdir(os.path.join(ROOT, "jobs"))
-             if f.endswith(".html") and f"jobs/{f}" not in keep]
+    os.makedirs(os.path.join(ROOT, "listings"), exist_ok=True)
+    stale = [f"{d}/{f}" for d in ("jobs", "listings") for f in os.listdir(os.path.join(ROOT, d))
+             if f.endswith(".html") and f"{d}/{f}" not in keep]
 
     changed = []
     for path, text in outputs.items():
@@ -349,7 +434,8 @@ def main():
         if not check:
             os.remove(os.path.join(ROOT, path))
 
-    print(f"{len(built)} job pages")
+    n_jobs = sum(1 for _, (_, _, p) in built if p.startswith("/jobs/"))
+    print(f"{n_jobs} job pages, {len(built) - n_jobs} listing pages")
     for s in skipped:
         print("  no page:", s)
     for c in changed:

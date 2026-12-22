@@ -22,6 +22,11 @@
       "source": "/jobs",
       "destination": "/opportunities",
       "permanent": false
+    },
+    {
+      "source": "/listings",
+      "destination": "/opportunities",
+      "permanent": false
     }
   ],
   "headers": [
