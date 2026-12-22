@@ -17,6 +17,11 @@
       "source": "/guides/sponsor-a-kpop-giveaway",
       "destination": "/#work",
       "permanent": false
+    },
+    {
+      "source": "/jobs",
+      "destination": "/opportunities",
+      "permanent": false
     }
   ],
   "headers": [

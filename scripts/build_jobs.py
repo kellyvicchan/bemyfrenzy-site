@@ -7,11 +7,13 @@ Run from the repo root after every edit to opportunities.html:
 What it does
 - Reads the rows on opportunities.html. A row gets a job page when it is marked
   paid (data-paid="1") and has an entry in jobs/data.json.
-- Writes jobs/<slug>.html for each, plus jobs/index.html (served at /jobs).
+- Writes jobs/<slug>.html for each. On the board, that row then links to its
+  job page (the employer link moves to data-apply and becomes the page's Apply
+  button). Rows without a page keep linking straight to the employer.
+- /jobs redirects to the board (vercel.json), so there is one list of openings.
 - Deletes job pages whose row is gone or whose deadline has passed, so no
   expired job markup stays live.
-- Keeps the /jobs link on opportunities.html and the /jobs URLs in sitemap.xml
-  in step.
+- Keeps the /jobs/<slug> URLs in sitemap.xml in step.
 
 Pass --check to only report what would change and exit 1 if files are stale.
 """
@@ -47,6 +49,9 @@ def board_rows(src):
     rows = []
     pat = re.compile(r'<a class="row" href="([^"]+)"([^>]*)>(.*?)</a>', re.S)
     for href, attrs, body in pat.findall(src):
+        apply = re.search(r'data-apply="([^"]+)"', attrs)
+        if apply:
+            href = apply.group(1)
         lane = re.search(r'data-lane="([^"]+)"', attrs)
         paid = re.search(r'data-paid="(\d)"', attrs)
         title = re.search(r"<b>(.*?)</b>", body, re.S)
@@ -149,8 +154,7 @@ def json_ld(job, url, valid):
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "BeMyFrenzy", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "The Frenzy Board", "item": SITE + "/opportunities"},
-            {"@type": "ListItem", "position": 3, "name": "Paid Kpop jobs", "item": SITE + "/jobs"},
-            {"@type": "ListItem", "position": 4, "name": f'{job["title"]} at {job["org"]}', "item": url},
+            {"@type": "ListItem", "position": 3, "name": f'{job["title"]} at {job["org"]}', "item": url},
         ]},
         posting,
     ]
@@ -206,7 +210,7 @@ def job_page(shell, job, row, url, valid):
         lists += "<h2>Good to know</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in job["notes"]) + "</ul>"
     main = f"""<main style="flex: 1 0 auto">
     <header class="page-hd"><div class="w">
-      <p class="crumb"><a href="/">BeMyFrenzy</a> · <a href="/opportunities">Frenzy Board</a> · <a href="/jobs">Paid jobs</a></p>
+      <p class="crumb"><a href="/">BeMyFrenzy</a> · <a href="/opportunities">Frenzy Board</a></p>
       <h1>{esc(title_full)}</h1>
       <p class="lede">{esc(job["summary"])}</p>
       <div class="facts">
@@ -220,7 +224,7 @@ def job_page(shell, job, row, url, valid):
     </div></header>
     <article><div class="w"><div class="prose">
       {lists}
-      <p class="more">Listed {esc(fmt_date(dt.date.fromisoformat(job["datePosted"])))}. See more <a href="/jobs">paid Kpop jobs</a> or every opening on the <a href="/opportunities">Frenzy Board</a></p>
+      <p class="more">Listed {esc(fmt_date(dt.date.fromisoformat(job["datePosted"])))}. <a href="/opportunities">Back to every opening on the Frenzy Board</a></p>
     </div></div></article>
   </main>"""
     return (shell.replace("{{HEAD}}", head(f"{title_full} | BeMyFrenzy", desc, url))
@@ -258,6 +262,25 @@ def index_page(shell, built):
                  .replace("{{MAIN}}", main))
 
 
+def update_board_rows(src, slug_for):
+    """Point rows that have a job page at /jobs/<slug>; restore the rest to the employer link."""
+    pat = re.compile(r'<a class="row" href="([^"]+)"([^>]*)>(.*?)</a>', re.S)
+
+    def fix(m):
+        href, attrs, body = m.group(1), m.group(2), m.group(3)
+        am = re.search(r'\s*data-apply="([^"]+)"', attrs)
+        employer = am.group(1) if am else href
+        attrs = attrs.replace(am.group(0), "") if am else attrs
+        title = re.search(r"<b>(.*?)</b>", body, re.S)
+        title = html.unescape(re.sub(r"<i[^>]*>.*?</i>", "", title.group(1) if title else "").strip())
+        slug = slug_for.get((html.unescape(employer), title))
+        if slug:
+            return f'<a class="row" href="/jobs/{slug}" data-apply="{employer}"{attrs}>{body}</a>'
+        return f'<a class="row" href="{employer}"{attrs}>{body}</a>'
+
+    return pat.sub(fix, src)
+
+
 def update_board_link(src, count):
     # Kelly, Dec 21: no text links under the board header. Remove any old one and add nothing.
     return re.sub(r"\s*" + re.escape(LINK_START) + ".*?" + re.escape(LINK_END), "", src, flags=re.S)
@@ -265,8 +288,7 @@ def update_board_link(src, count):
 
 def update_sitemap(src, slugs, today):
     src = re.sub(r"\s*<url><loc>https://bemyfrenzy\.com/jobs[^<]*</loc>.*?</url>", "", src, flags=re.S)
-    entries = [f"  <url><loc>{SITE}/jobs</loc><lastmod>{today}</lastmod><priority>0.8</priority></url>"]
-    entries += [f"  <url><loc>{SITE}/jobs/{s}</loc><lastmod>{today}</lastmod><priority>0.6</priority></url>" for s in slugs]
+    entries = [f"  <url><loc>{SITE}/jobs/{s}</loc><lastmod>{today}</lastmod><priority>0.6</priority></url>" for s in slugs]
     return src.replace("</urlset>", "\n".join(entries) + "\n</urlset>")
 
 
@@ -301,8 +323,8 @@ def main():
     for job, (row, valid) in built:
         url = f'{SITE}/jobs/{job["slug"]}'
         outputs[f'jobs/{job["slug"]}.html'] = job_page(shell, job, row, url, valid)
-    outputs["jobs/index.html"] = index_page(shell, built)
-    outputs["opportunities.html"] = update_board_link(board, len(built))
+    slug_for = {(row["href"], row["title"]): job["slug"] for job, (row, _) in built}
+    outputs["opportunities.html"] = update_board_rows(update_board_link(board, len(built)), slug_for)
     sitemap = read("sitemap.xml")
     new_sitemap = update_sitemap(sitemap, [j["slug"] for j, _ in built], today.isoformat())
     # only bump lastmod when the set of job URLs changes
