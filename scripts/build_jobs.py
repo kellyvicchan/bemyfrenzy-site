@@ -231,7 +231,7 @@ def job_page(shell, job, row, url, valid):
 def index_page(shell, built):
     url = SITE + "/jobs"
     title = "Paid Kpop jobs | BeMyFrenzy"
-    desc = "Paid Kpop jobs and internships from the Frenzy Board, with pay, location and how to apply. Checked every week by BeMyFrenzy"
+    desc = "Paid Kpop jobs and internships from the Frenzy Board, with pay, location and how to apply. Checked by BeMyFrenzy"
     items = "".join(
         f'<li><a href="/jobs/{j["slug"]}">{esc(j["title"])} at {esc(j["org"])}</a>'
         f'<span>{esc(place_text(j))} · {esc(j["payText"])}</span></li>' for j, _ in built)
