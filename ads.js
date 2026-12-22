@@ -2,7 +2,7 @@
    Ads stay off until CLIENT is filled in. Fill in the slot IDs from AdSense
    (Ads > By ad unit) to turn each spot on. Auto ads should stay OFF in AdSense. */
 (function () {
-  var CLIENT = '';            // ca-pub-XXXXXXXXXXXXXXXX
+  var CLIENT = 'ca-pub-9644831272799400';
   var SLOTS = {
     home:  { slot: '', format: 'auto' },                       // display unit, homepage
     board: { slot: '', format: 'fluid', layoutKey: '' }        // in-feed unit, Frenzy Board
