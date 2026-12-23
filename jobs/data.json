@@ -1,5 +1,5 @@
 {
- "_about": "Details for listing pages. Keyed by the listing's link on the Frenzy Board without the utm query, plus #name when two rows share a link (then rowTitle, or title, must match the row's title). Paid rows (data-paid=\"1\") get a job page at /jobs/<slug> with JobPosting markup. Every other row gets a listing page at /listings/<slug> with facts, what it is, requirements and things to keep in mind. Optional until (YYYY-MM-DD) removes a listing page after the event. Run python3 scripts/build_jobs.py after every board edit. Write facts seen on the organizer's own page only, in your own words. Copy rules apply (Kpop, no dashes, no colons or semicolons in visible text). Every entry has visa, the visa, work authorization or citizenship rule as the organizer states it (or that none is stated), shown as the Visa and citizenship line on the page. visaLd, only when the employer states a work authorization rule, goes into JobPosting as eligibilityToWorkRequirement.",
+ "_about": "Details for listing pages. Keyed by the listing's link on the Frenzy Board without the utm query, plus #name when two rows share a link (then rowTitle, or title, must match the row's title). Paid rows (data-paid=\"1\") get a job page at /jobs/<slug> with JobPosting markup. Every other row gets a listing page at /listings/<slug> with facts, what it is, requirements and things to keep in mind. Optional until (YYYY-MM-DD) removes a listing page after the event. Run python3 scripts/build_jobs.py after every board edit. Write facts seen on the organizer's own page only, in your own words. Copy rules apply (Kpop, no dashes, no colons or semicolons in visible text). Every entry has visa, the visa, work authorization or citizenship rule as the organizer states it (or that none is stated), shown as the Visa and citizenship line on the page. visaLd, only when the employer states a work authorization rule, goes into JobPosting as eligibilityToWorkRequirement. Optional applyOn sets the apply button text on job pages when the posting lives on another site, for example \"Playbill\" gives Apply on Playbill.",
  "jobs": {
   "https://kpexevents.com/crew/": {
    "slug": "kpex-convention-crew-nyc",
@@ -735,7 +735,8 @@
     "Rehearsals start April 1",
     "Apply through the casting links on the posting, one for dancers and one for martial artists"
    ],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "applyOn": "Playbill"
   },
   "https://kconusa.com/careers/#sponsorships": {
    "slug": "kcon-cj-enm-coordinator-sponsorships-sales-los-angeles",

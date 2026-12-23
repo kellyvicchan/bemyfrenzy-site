@@ -238,7 +238,7 @@ def job_page(shell, job, row, url, valid):
         <div><b>Type</b>{esc(job["typeText"])}</div>
         <div><b>Apply by</b>{esc(deadline_text)}</div>{vf}
       </div>
-      <div class="apply"><a class="btn btn-pink" href="{esc(apply_url(row["href"]))}" rel="noopener">Apply on the {esc(job["org"])} site</a></div>
+      <div class="apply"><a class="btn btn-pink" href="{esc(apply_url(row["href"]))}" rel="noopener">Apply on {esc(job.get("applyOn") or ("the " + job["org"] + " site"))}</a></div>
       <p class="fine">BeMyFrenzy lists this role and does not hire for it. Details were checked on the employer's own page, which has the final word</p>
     </div></header>
     <article><div class="w"><div class="prose">
