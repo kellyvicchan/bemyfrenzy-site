@@ -1,5 +1,5 @@
 {
- "_about": "Details for listing pages. Keyed by the listing's link on the Frenzy Board without the utm query, plus #name when two rows share a link (then rowTitle, or title, must match the row's title). Paid rows (data-paid=\"1\") get a job page at /jobs/<slug> with JobPosting markup. Every other row gets a listing page at /listings/<slug> with facts, what it is, requirements and things to keep in mind. Optional until (YYYY-MM-DD) removes a listing page after the event. Run python3 scripts/build_jobs.py after every board edit. Write facts seen on the organizer's own page only, in your own words. Copy rules apply (Kpop, no dashes, no colons or semicolons in visible text).",
+ "_about": "Details for listing pages. Keyed by the listing's link on the Frenzy Board without the utm query, plus #name when two rows share a link (then rowTitle, or title, must match the row's title). Paid rows (data-paid=\"1\") get a job page at /jobs/<slug> with JobPosting markup. Every other row gets a listing page at /listings/<slug> with facts, what it is, requirements and things to keep in mind. Optional until (YYYY-MM-DD) removes a listing page after the event. Run python3 scripts/build_jobs.py after every board edit. Write facts seen on the organizer's own page only, in your own words. Copy rules apply (Kpop, no dashes, no colons or semicolons in visible text). Every entry has visa, the visa, work authorization or citizenship rule as the organizer states it (or that none is stated), shown as the Visa and citizenship line on the page. visaLd, only when the employer states a work authorization rule, goes into JobPosting as eligibilityToWorkRequirement.",
  "jobs": {
   "https://kpexevents.com/crew/": {
    "slug": "kpex-convention-crew-nyc",
@@ -36,7 +36,9 @@
     "Crew get a badge for all three days",
     "Travel, lodging and parking are not covered",
     "KPEX says applicants hear back by April 5"
-   ]
+   ],
+   "visa": "Must be eligible to work in the U.S. Crew fill out employment eligibility forms before the event",
+   "visaLd": "Must be eligible to work in the United States"
   },
   "https://kpexevents.com/interpreters/": {
    "slug": "kpex-korean-english-interpreters-nyc",
@@ -76,7 +78,8 @@
     "Interpreters get a weekend badge",
     "Travel and housing are not provided",
     "Interviews take place in March and April"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://ats.rippling.com/hello82-careers/jobs/315ff106-711d-4ce1-92b6-79a5ad1618e5": {
    "slug": "hello82-retail-marketing-associate-los-angeles",
@@ -113,7 +116,8 @@
     "Strong organization and attention to detail",
     "Comfort with Google Workspace and Slack"
    ],
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://ats.rippling.com/hello82-careers/jobs/575648c1-27db-4ece-ba95-33fc59eded90": {
    "slug": "hello82-distribution-operations-associate-anaheim",
@@ -150,7 +154,8 @@
     "Detail oriented and comfortable with spreadsheets",
     "A high school diploma or equivalent"
    ],
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://ats.rippling.com/hello82-careers/jobs/4a0c1428-9019-4f11-99b2-2a5f2256e4b5": {
    "slug": "hello82-nyc-fan-space-community-manager",
@@ -187,7 +192,8 @@
     "Comfort with Excel or Google Sheets and Shopify or a similar POS",
     "A real interest in Kpop, with Korean a plus"
    ],
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://ats.rippling.com/hello82-careers/jobs/153dcd76-4240-4828-b234-012ecc8a9dac": {
    "slug": "hello82-customer-experience-intern-los-angeles",
@@ -226,7 +232,8 @@
     "Comfort with Google Workspace and office tools",
     "Studying toward a business related degree, with some weekend flexibility"
    ],
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://career.makestarcorp.com/job_posting/vbP6fYi2": {
    "slug": "makestar-fansign-event-staff",
@@ -269,7 +276,8 @@
    "notes": [
     "Evening and weekend availability may be needed",
     "MAKESTAR says it recruits on a rolling basis"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://dive-studios.app.loxo.co/job/MzQ1NzEtOWQ0OGtvYjNxN3hvbmJiOA==": {
    "slug": "dive-studios-account-executive-influencer-marketing-new-york",
@@ -302,7 +310,8 @@
     "Knowledge of the creator economy and Kpop and Korean culture",
     "Strong pitching and negotiation"
    ],
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.kpop.exchange/pages/careers#sales": {
    "slug": "kpop-exchange-sales-associate-aurora",
@@ -339,7 +348,8 @@
    ],
    "notes": [
     "Availability on weekends and holidays is needed"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.kpop.exchange/pages/careers#operations": {
    "slug": "kpop-exchange-operations-associate-denver",
@@ -372,7 +382,8 @@
     "A driver's license and reliable transportation",
     "Live in the Denver area"
    ],
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://careers.kpopnara.com/jobs/f3411738-cfd5-48d5-a2c4-59a5590797ef": {
    "slug": "kpop-nara-sales-associate-new-york",
@@ -401,7 +412,8 @@
    "summary": "Kpop Nara, a chain of Kpop merch stores, is hiring a part time Sales Associate in New York City.",
    "duties": "KPOPNARA_ASSOCIATE",
    "requirements": "KPOPNARA_REQ",
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://careers.kpopnara.com/jobs/c74778b5-4f7a-4985-b269-272e842bffbd": {
    "slug": "kpop-nara-seasonal-sales-associate-east-rutherford",
@@ -431,7 +443,8 @@
    "summary": "Kpop Nara is hiring a part time seasonal Sales Associate at its East Rutherford, New Jersey store.",
    "duties": "KPOPNARA_ASSOCIATE",
    "requirements": "KPOPNARA_REQ",
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://careers.kpopnara.com/jobs/3ca5212e-7986-4d84-9e39-ca861aaaaba4": {
    "slug": "kpop-nara-sales-associate-san-francisco",
@@ -460,7 +473,8 @@
    "summary": "Kpop Nara is hiring a part time Sales Associate at its San Francisco store.",
    "duties": "KPOPNARA_ASSOCIATE",
    "requirements": "KPOPNARA_REQ",
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://careers.kpopnara.com/jobs/8b8eb757-ef4e-44f4-83fa-90550faa894d": {
    "slug": "kpop-nara-shift-leader-boston",
@@ -498,7 +512,8 @@
     "Problem solving and organization",
     "Able to adapt when priorities change"
    ],
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://careers.kpopnara.com/jobs/f11c1c11-5901-4d06-baad-b81eaef7e36a": {
    "slug": "kpop-nara-sales-associate-boston",
@@ -527,7 +542,8 @@
    "summary": "Kpop Nara is hiring a part time Sales Associate at its Boston store.",
    "duties": "KPOPNARA_ASSOCIATE",
    "requirements": "KPOPNARA_REQ",
-   "notes": []
+   "notes": [],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://subkshop.com/pages/careers#marketing": {
    "slug": "subk-shop-creative-digital-marketing-manager-garden-grove",
@@ -568,7 +584,9 @@
    ],
    "notes": [
     "Some work outside normal hours"
-   ]
+   ],
+   "visa": "Must be legally authorized to work in the U.S. and 18 or older",
+   "visaLd": "Must be legally authorized to work in the United States"
   },
   "https://subkshop.com/pages/careers#warehouse": {
    "slug": "subk-shop-warehouse-assistant-garden-grove",
@@ -608,7 +626,9 @@
     "Able to lift boxes and stand or walk up to eight hours",
     "Be 18 or older and authorized to work in the U.S."
    ],
-   "notes": []
+   "notes": [],
+   "visa": "Must be legally authorized to work in the U.S. and 18 or older",
+   "visaLd": "Must be legally authorized to work in the United States"
   },
   "https://www.qu-entertainment.com/career": {
    "slug": "qu-entertainment-marketing-influencer-relations-assistant-munich",
@@ -639,7 +659,8 @@
    "requirements": [],
    "notes": [
     "Apply by email with a short note about yourself and how you would like to help"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://umusic.wd5.myworkdayjobs.com/en-US/UMGUS/details/Manager--Digital-Strategy--North-America_UMG-27703": {
    "slug": "virgin-music-group-manager-digital-strategy-los-angeles",
@@ -673,7 +694,8 @@
     "Find partnership opportunities for the label's artists and catalog"
    ],
    "requirements": [],
-   "notes": []
+   "notes": [],
+   "visa": "Sponsorship is not mentioned. UMG is not enrolled in E-Verify in California or New York, so it cannot hire people whose status needs an E-Verify employer, such as STEM OPT"
   },
   "https://playbill.com/job/kpop-demon-hunters-golden-world-tour-is-seeking-dancers-specialty-performers-martial-artists/c867d9b5-7aee-4544-b937-070c9e706ddb": {
    "slug": "kpop-demon-hunters-tour-dancers-martial-artists",
@@ -712,7 +734,8 @@
    "notes": [
     "Rehearsals start April 1",
     "Apply through the casting links on the posting, one for dancers and one for martial artists"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://kconusa.com/careers/#sponsorships": {
    "slug": "kcon-cj-enm-coordinator-sponsorships-sales-los-angeles",
@@ -746,7 +769,8 @@
    "notes": [
     "The KCON careers page lists open roles and sends you to CJ ENM America's ADP portal to apply",
     "Check the portal for pay, schedule and whether the role is on site"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://kconusa.com/careers/#finance": {
    "slug": "kcon-cj-enm-coordinator-financial-analyst-los-angeles",
@@ -780,7 +804,9 @@
    "notes": [
     "The KCON careers page lists open roles and sends you to CJ ENM America's ADP portal to apply",
     "Check the portal for pay, schedule and whether the role is on site"
-   ]
+   ],
+   "visa": "No visa sponsorship for this role",
+   "visaLd": "Visa sponsorship is not available for this position"
   },
   "https://www.choicemusicla.com/pages/join-us": {
    "slug": "choice-music-la-store-warehouse-social-media-roles",
@@ -822,7 +848,8 @@
    "notes": [
     "Apply by email with your application and resume, and put the position you want in the subject line",
     "The email address and application form are on the Choice Music LA join us page"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.instagram.com/p/DgXUhsrCDWN/": {
    "slug": "tokkipop-kpop-retail-assistant-southampton",
@@ -856,7 +883,8 @@
    "notes": [
     "Apply by email. The address and details are in TokkiPop's Instagram post",
     "This is a new store, so ask about opening date and hours when you apply"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4495235535/": {
    "slug": "hybe-americas-assistant-artist-operations-santa-monica",
@@ -894,7 +922,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4503746361/": {
    "slug": "hybe-americas-accounts-payable-accounting-coordinator-santa-monica",
@@ -936,7 +965,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4503754375/": {
    "slug": "hybe-americas-cards-expenses-accounting-coordinator-santa-monica",
@@ -977,7 +1007,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4494694595/": {
    "slug": "hybe-americas-executive-assistant-finance-santa-monica",
@@ -1017,7 +1048,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4496588916/": {
    "slug": "hybe-americas-product-strategy-development-associate-santa-monica",
@@ -1056,7 +1088,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4494408785/": {
    "slug": "hybe-americas-associate-commerce-strategy-operations-santa-monica",
@@ -1095,7 +1128,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4496700421/": {
    "slug": "hybe-americas-associate-merchandising-manager-santa-monica",
@@ -1134,7 +1168,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4495205097/": {
    "slug": "hybe-americas-assistant-manager-artist-operations-los-angeles",
@@ -1172,7 +1207,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4496597583/": {
    "slug": "hybe-americas-associate-production-manager-santa-monica",
@@ -1212,7 +1248,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4494686905/": {
    "slug": "hybe-americas-senior-designer-santa-monica",
@@ -1250,7 +1287,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4495204270/": {
    "slug": "hybe-americas-product-designer-santa-monica",
@@ -1290,7 +1328,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4494686937/": {
    "slug": "hybe-americas-manager-artist-operations-santa-monica",
@@ -1328,7 +1367,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4494696512/": {
    "slug": "hybe-americas-social-media-video-content-creator-santa-monica",
@@ -1367,7 +1407,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4494698525/": {
    "slug": "hybe-americas-senior-photo-specialist-santa-monica",
@@ -1405,7 +1446,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4494418061/": {
    "slug": "hybe-americas-live-production-project-manager-santa-monica",
@@ -1443,7 +1485,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4494690804/": {
    "slug": "hybe-americas-senior-marketing-manager-santa-monica",
@@ -1481,7 +1524,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4494699442/": {
    "slug": "hybe-americas-senior-art-director-evergreen-content-social-santa-monica",
@@ -1520,7 +1564,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4495201262/": {
    "slug": "hybe-americas-manager-fpa-santa-monica",
@@ -1558,7 +1603,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4504157300/": {
    "slug": "hybe-americas-director-business-operations-analytics-santa-monica",
@@ -1597,7 +1643,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4495202187/": {
    "slug": "hybe-americas-vp-svp-tour-business-santa-monica",
@@ -1635,7 +1682,8 @@
    ],
    "notes": [
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.linkedin.com/jobs/view/4503028826/": {
    "slug": "weverse-america-hr-manager-santa-monica",
@@ -1676,7 +1724,8 @@
    ],
    "notes": [
     "Weverse America posts this role on LinkedIn and takes applications off LinkedIn through its own link"
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://apply.workable.com/odk-media/j/69427BE919/": {
    "slug": "odk-media-community-seo-intern-irvine",
@@ -1712,7 +1761,8 @@
      "Type",
      "Internship"
     ]
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://form.kooky.io/crew-open-call#crew": {
    "slug": "kooky-kpop-tour-crew-open-call",
@@ -1751,7 +1801,8 @@
      "Freelance crew pool"
     ]
    ],
-   "rowTitle": "Tour crew open call"
+   "rowTitle": "Tour crew open call",
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://form.kooky.io/crew-open-call#creators": {
    "slug": "kooky-kpop-tour-content-creators-open-call",
@@ -1790,7 +1841,8 @@
      "Creator open call"
     ]
    ],
-   "rowTitle": "Tour content creators open call"
+   "rowTitle": "Tour content creators open call",
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://starlostevents.carrd.co": {
    "slug": "starlost-stray-kids-cupsleeve-vendors-west-covina",
@@ -1827,7 +1879,8 @@
      "Fan vendor table"
     ]
    ],
-   "until": "2027-02-13"
+   "until": "2027-02-13",
+   "visa": "None listed by the organizer"
   },
   "https://tiff.net/themarket/programming/cj-and-tiff-and-kofic-k-story-fund": {
    "slug": "cj-tiff-kofic-k-story-fund-screenwriters",
@@ -1867,7 +1920,8 @@
      "Cost",
      "Free to apply"
     ]
-   ]
+   ],
+   "visa": "For Korean American and Korean Canadian writers 18 or older. You need proof that you live in the U.S. or Canada, but you do not have to be a citizen or permanent resident"
   },
   "https://www.eventeny.com/events/vendor/?id=49676": {
    "slug": "athens-asian-lunar-festival-stage-performers",
@@ -1907,7 +1961,8 @@
      "Cost",
      "Free to apply"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://www.eventeny.com/events/vendor/?id=49678": {
    "slug": "athens-asian-lunar-festival-arts-crafts-vendors",
@@ -1946,7 +2001,8 @@
      "Type",
      "Handmade vendor booth"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://www.eventeny.com/events/applications/application/?id=8635": {
    "slug": "animeverse-houston-idol-showcase-performers",
@@ -1985,7 +2041,8 @@
      "Cost",
      "Free to apply"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://kpexevents.com/artistalley/": {
    "slug": "kpex-artist-alley-tables-javits-nyc",
@@ -2027,7 +2084,8 @@
      "Type",
      "Artist alley table"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://kpexevents.com/dancestage/": {
    "slug": "kpex-dance-stage-showcase-random-play-dance-nyc",
@@ -2064,7 +2122,8 @@
      "Cost",
      "Free to apply"
     ]
-   ]
+   ],
+   "visa": "None listed. KPEX does not cover travel or housing"
   },
   "https://kpexevents.com/panelapplication/": {
    "slug": "kpex-panel-applications-nyc",
@@ -2102,7 +2161,8 @@
      "Free to apply"
     ]
    ],
-   "rowTitle": "Panels"
+   "rowTitle": "Panels",
+   "visa": "None listed. KPEX does not cover travel or housing"
   },
   "https://kpexevents.com/fandommeetups/": {
    "slug": "kpex-fandom-meetups-nyc",
@@ -2139,7 +2199,8 @@
      "Fan meetup host"
     ]
    ],
-   "rowTitle": "Fandom meetups"
+   "rowTitle": "Fandom meetups",
+   "visa": "None listed by the organizer"
   },
   "https://kpexevents.com/creatortickets/": {
    "slug": "kpex-free-creator-badge-nyc",
@@ -2178,7 +2239,8 @@
      "Cost",
      "Free"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://www.eventeny.com/events/applications/application/?id=8573": {
    "slug": "permian-basin-comic-con-idol-showcase-performers",
@@ -2217,7 +2279,8 @@
      "Cost",
      "Free to apply"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://audition.smtown.com/#toronto": {
    "slug": "sm-entertainment-global-audition-toronto",
@@ -2256,7 +2319,8 @@
      "In person audition"
     ]
    ],
-   "rowTitle": "Global Audition, Toronto on Mar 20"
+   "rowTitle": "Global Audition, Toronto on Mar 20",
+   "visa": "Not listed for the Global Audition. SM's audition FAQ says its online auditions are open to any nationality"
   },
   "https://audition.smtown.com/#jersey": {
    "slug": "sm-entertainment-global-audition-new-jersey",
@@ -2295,7 +2359,8 @@
      "In person audition"
     ]
    ],
-   "rowTitle": "Global Audition, New Jersey on Mar 27"
+   "rowTitle": "Global Audition, New Jersey on Mar 27",
+   "visa": "Not listed for the Global Audition. SM's audition FAQ says its online auditions are open to any nationality"
   },
   "https://audition.smtown.com/#angeles": {
    "slug": "sm-entertainment-global-audition-los-angeles",
@@ -2334,7 +2399,8 @@
      "In person audition"
     ]
    ],
-   "rowTitle": "Global Audition, Los Angeles on Apr 3"
+   "rowTitle": "Global Audition, Los Angeles on Apr 3",
+   "visa": "Not listed for the Global Audition. SM's audition FAQ says its online auditions are open to any nationality"
   },
   "https://www.qu-entertainment.com/career#intern": {
    "slug": "qu-entertainment-event-management-intern-munich",
@@ -2372,7 +2438,8 @@
      "Internship"
     ]
    ],
-   "rowTitle": "Event Management Intern"
+   "rowTitle": "Event Management Intern",
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://nolae.eu/pages/nolae-family": {
    "slug": "nolae-kpop-shop-internships-freelance-berlin",
@@ -2408,7 +2475,8 @@
      "Type",
      "Internship or freelance"
     ]
-   ]
+   ],
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://umusic.wd5.myworkdayjobs.com/en-US/UMGUS/details/Universal-Music-Group-2027-Summer-Internship-Program--Brand---Label-Opportunities--Creative--Multiple-Locations--CA--FL--NY---TN-_UMG-28540": {
    "slug": "umg-republic-records-artist-label-partnerships-summer-2027-intern",
@@ -2447,7 +2515,9 @@
     "max": 20,
     "unit": "HOUR"
    },
-   "payText": "$15 to $20 an hour"
+   "payText": "$15 to $20 an hour",
+   "visa": "Must be legally authorized to work in the U.S. without visa sponsorship now or later, including H-1B, CPT and OPT. Must also be enrolled at a U.S. college",
+   "visaLd": "Must be legally authorized to work in the U.S. and not require visa sponsorship now or in the future, including H-1B, CPT and OPT"
   },
   "https://koreasociety.org/about-us/internships-careers#internships": {
    "slug": "korea-society-internships-nyc",
@@ -2486,7 +2556,8 @@
      "About 8 to 10 a week"
     ]
    ],
-   "rowTitle": "Internships"
+   "rowTitle": "Internships",
+   "visa": "The Korea Society does not provide visa support for its Art and Culture, Business and Economics, or Policy internships. The other internships do not say"
   },
   "https://koreasociety.org/about-us/internships-careers#media": {
    "slug": "korea-society-photography-video-design-internships-nyc",
@@ -2525,7 +2596,8 @@
      "Media internship"
     ]
    ],
-   "rowTitle": "Photography, video production and design internships"
+   "rowTitle": "Photography, video production and design internships",
+   "visa": "Not mentioned for these internships. Other Korea Society internships say it does not provide visa support, so ask first if you need it"
   },
   "https://mezzentertainment.com/internships/": {
    "slug": "mezz-entertainment-music-internships-remote",
@@ -2565,7 +2637,8 @@
      "Hours",
      "15 to 20 a week"
     ]
-   ]
+   ],
+   "visa": "Not mentioned. You need to be a student who can get school credit or grants"
   },
   "https://contribute.viki.com": {
    "slug": "viki-kdrama-subtitle-volunteers",
@@ -2601,7 +2674,8 @@
      "Type",
      "Fan subtitle team"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://www.tinygmusic.com/general-7#volunteers": {
    "slug": "tinygmusic-event-volunteers-uk-portugal",
@@ -2638,7 +2712,8 @@
      "Event volunteer"
     ]
    ],
-   "rowTitle": "Event volunteers"
+   "rowTitle": "Event volunteers",
+   "visa": "None listed by the organizer"
   },
   "https://www.tinygmusic.com/general-7#photographers": {
    "slug": "tinygmusic-event-photographers",
@@ -2675,7 +2750,8 @@
      "Photographer"
     ]
    ],
-   "rowTitle": "Event photographers"
+   "rowTitle": "Event photographers",
+   "visa": "None listed by the organizer"
   },
   "https://www.tinygmusic.com/general-7#writers": {
    "slug": "tinygmusic-writers-translators-designers-video-editors",
@@ -2715,7 +2791,8 @@
      "Creative team"
     ]
    ],
-   "rowTitle": "Writers, translators, designers and video editors"
+   "rowTitle": "Writers, translators, designers and video editors",
+   "visa": "None listed by the organizer"
   },
   "https://www.kpopwise.com/p/write-with-us.html#photographers": {
    "slug": "kpopwise-concert-photographers",
@@ -2753,7 +2830,8 @@
      "Concert photographer"
     ]
    ],
-   "rowTitle": "Concert photographers"
+   "rowTitle": "Concert photographers",
+   "visa": "None listed by the organizer"
   },
   "https://www.kpopwise.com/p/write-with-us.html#writers": {
    "slug": "kpopwise-writers-translators-video-editors",
@@ -2792,7 +2870,8 @@
      "Creative team"
     ]
    ],
-   "rowTitle": "Writers, translators and video editors"
+   "rowTitle": "Writers, translators and video editors",
+   "visa": "None listed by the organizer"
   },
   "https://www.hallyulife.com/join-the-team#photographers": {
    "slug": "hallyulife-concert-photographers",
@@ -2829,7 +2908,8 @@
      "Concert photographer"
     ]
    ],
-   "rowTitle": "Concert photographers"
+   "rowTitle": "Concert photographers",
+   "visa": "Open to photographers worldwide except the Philippines"
   },
   "https://www.hallyulife.com/join-the-team#writers": {
    "slug": "hallyulife-contributing-writers",
@@ -2867,7 +2947,8 @@
      "Contributing writer"
     ]
    ],
-   "rowTitle": "Contributing writers"
+   "rowTitle": "Contributing writers",
+   "visa": "None listed by the organizer"
   },
   "https://unitedkpop.com/apply/": {
    "slug": "unitedkpop-writers-contributors",
@@ -2902,7 +2983,8 @@
      "Type",
      "Writer"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://www.kpopangel.com/join-us": {
    "slug": "kpopangel-news-writers-content-marketing",
@@ -2941,7 +3023,8 @@
      "Hours",
      "Flexible"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://www.officialkevents.com/careers": {
    "slug": "officialkevents-djs-photographers-promoters",
@@ -2977,7 +3060,8 @@
      "Type",
      "Club night team"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://create.roblox.com/explore/licenses/4b46bb42-7677-4d7f-ae52-5a3a6c1cf9e1": {
    "slug": "roblox-kpop-demon-hunters-license",
@@ -3013,7 +3097,8 @@
      "Type",
      "IP license"
     ]
-   ]
+   ],
+   "visa": "None listed by the organizer"
   },
   "https://audition.jype.com/audition/auditions": {
    "slug": "jyp-entertainment-online-audition",
@@ -3053,7 +3138,8 @@
      "Type",
      "Regular online audition"
     ]
-   ]
+   ],
+   "visa": "Open to any nationality, with no age or gender limits"
   },
   "https://www.mnkpopconnect.com/applicationforhire#media": {
    "slug": "mnkpopconnect-photography-video-editor-interns-minnesota",
@@ -3090,7 +3176,8 @@
      "Internship"
     ]
    ],
-   "rowTitle": "Photography intern and video editor intern"
+   "rowTitle": "Photography intern and video editor intern",
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://www.mnkpopconnect.com/applicationforhire#dance": {
    "slug": "mnkpopconnect-kpop-dance-instructors-character-performers-minnesota",
@@ -3128,7 +3215,8 @@
      "Instructor or performer"
     ]
    ],
-   "rowTitle": "Kpop dance instructors and character performers"
+   "rowTitle": "Kpop dance instructors and character performers",
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
   },
   "https://taiyoucon.com/programming/k-pop-dance-showcase/": {
    "slug": "taiyou-con-kpop-dance-showcase-mesa",
@@ -3168,7 +3256,8 @@
      "90 seconds"
     ]
    ],
-   "until": "2027-02-20"
+   "until": "2027-02-20",
+   "visa": "None listed by the organizer"
   },
   "https://linktr.ee/anpanmania": {
    "slug": "anpanmania-skz-fest-vendors-metlife",
@@ -3209,7 +3298,8 @@
      "Vendor table"
     ]
    ],
-   "until": "2027-06-29"
+   "until": "2027-06-29",
+   "visa": "None listed by the organizer"
   },
   "https://kpexevents.com/exhibitors/": {
    "slug": "kpex-exhibitor-booths-javits-nyc",
@@ -3246,7 +3336,8 @@
      "Exhibitor booth"
     ]
    ],
-   "rowTitle": "Exhibitor booths"
+   "rowTitle": "Exhibitor booths",
+   "visa": "None listed by the organizer"
   },
   "https://docs.google.com/forms/d/e/1FAIpQLSe9zkeahFpFai6OXvX38hIjQbNAiVs45Xy6djQ0Yfq_PBWFOQ/viewform": {
    "slug": "nalmido-isanghan-kpop-market-vendors-ponce",
@@ -3284,7 +3375,8 @@
      "Vendor table"
     ]
    ],
-   "until": "2027-01-31"
+   "until": "2027-01-31",
+   "visa": "None listed by the organizer"
   },
   "https://forms.gle/k1NXYBcdH9CBAdTj8": {
    "slug": "jungwon-birthday-cupsleeve-vendors-madison-heights",
@@ -3320,7 +3412,8 @@
      "Fan vendor table"
     ]
    ],
-   "until": "2027-02-07"
+   "until": "2027-02-07",
+   "visa": "None listed by the organizer"
   },
   "https://forms.gle/8WBquEaZMgmzRTC77": {
    "slug": "mas-effect-kpop-market-vendors-castle-hills",
@@ -3355,7 +3448,8 @@
      "Vendor space"
     ]
    ],
-   "until": "2027-02-13"
+   "until": "2027-02-13",
+   "visa": "None listed by the organizer"
   },
   "https://x.com/jbeomsx/status/2133240017149640936": {
    "slug": "gunwook-birthday-cupsleeve-vendors-chicago",
@@ -3391,7 +3485,50 @@
      "Fan vendor table"
     ]
    ],
-   "until": "2027-01-31"
+   "until": "2027-01-31",
+   "visa": "None listed by the organizer"
+  },
+  "https://www.aaartsalliance.org/opportunities/a4-artists-fund": {
+   "slug": "a4-artists-fund-nyc",
+   "title": "$1,000 grants for NYC artists",
+   "org": "the Asian American Arts Alliance",
+   "orgUrl": "https://www.aaartsalliance.org/",
+   "datePosted": "2026-12-22",
+   "where": "New York City",
+   "kind": "Artist grant",
+   "summary": "The A4 Artists Fund gives at least 10 New York City artists $1,000 each in unrestricted funding, with a focus on opening paid opportunities to Asian American and Pacific Islander artists.",
+   "duties": [
+    "$1,000 in unrestricted funding for your artistic practice",
+    "At least 10 artists picked for this first round",
+    "Open to dance, film and media, writing and spoken word, music, theater and visual art",
+    "Awardees also get access to Materials for the Arts and send a short project update"
+   ],
+   "requirements": [
+    "21 or older",
+    "At least one year living in one of the five boroughs",
+    "A working artistic practice",
+    "A connection to A4's community through identity or artistic practice"
+   ],
+   "notes": [
+    "Free to apply, one application per person",
+    "The form is on Airtable and does not save drafts, so write your answers somewhere first",
+    "Applications close Feb 4, 2027 at 11:59 PM Eastern"
+   ],
+   "facts": [
+    [
+     "Pay",
+     "$1,000 grant"
+    ],
+    [
+     "Where",
+     "New York City"
+    ],
+    [
+     "Type",
+     "Artist grant"
+    ]
+   ],
+   "visa": "No citizenship rule listed. You need a Social Security Number or ITIN and at least one year living in one of the five boroughs"
   }
  },
  "shared": {

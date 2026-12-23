@@ -144,6 +144,8 @@ def json_ld(job, url, valid):
         "directApply": False,
         "url": url,
     }
+    if job.get("visaLd"):
+        posting["eligibilityToWorkRequirement"] = job["visaLd"]
     if valid:
         posting["validThrough"] = valid.isoformat() + "T23:59:59"
     if job["employmentType"]:
@@ -205,11 +207,19 @@ JOB_CSS = """<style>
 </style>"""
 
 
+def visa_fact(job):
+    """Visa and citizenship line from the organizer's own page, full width under the other facts"""
+    if not job.get("visa"):
+        return ""
+    return f'<div data-fact="visa" style="grid-column:1/-1"><b>Visa and citizenship</b>{esc(job["visa"])}</div>'
+
+
 def job_page(shell, job, row, url, valid):
     title_full = f'{job["title"]} at {job["org"]}'
     place = place_text(job)
     desc = f'{job["title"]} at {job["org"]} in {place}. {job["payText"]}. Listed on the Frenzy Board by BeMyFrenzy'
     deadline_text = fmt_date(valid) if valid else "Rolling, apply soon"
+    vf = ("\n        " + visa_fact(job)) if job.get("visa") else ""
     lists = ""
     if job["duties"]:
         lists += "<h2>What you would do</h2><ul>" + "".join(f"<li>{esc(d)}</li>" for d in job["duties"]) + "</ul>"
@@ -226,7 +236,7 @@ def job_page(shell, job, row, url, valid):
         <div><b>Pay</b>{esc(job["payText"])}</div>
         <div><b>Where</b>{esc(job["workplace"])}</div>
         <div><b>Type</b>{esc(job["typeText"])}</div>
-        <div><b>Apply by</b>{esc(deadline_text)}</div>
+        <div><b>Apply by</b>{esc(deadline_text)}</div>{vf}
       </div>
       <div class="apply"><a class="btn btn-pink" href="{esc(apply_url(row["href"]))}" rel="noopener">Apply on the {esc(job["org"])} site</a></div>
       <p class="fine">BeMyFrenzy lists this role and does not hire for it. Details were checked on the employer's own page, which has the final word</p>
@@ -269,6 +279,7 @@ def listing_page(shell, job, row, url, valid):
     desc = f'{job["title"]} from {job["org"]}, {job["where"]}. Apply by {deadline_text}. Listed on the Frenzy Board by BeMyFrenzy'
     facts = "".join(f"<div><b>{esc(k)}</b>{esc(v)}</div>" for k, v in job["facts"])
     facts += f"<div><b>Apply by</b>{esc(deadline_text)}</div>"
+    facts += visa_fact(job)
     lists = ""
     if job["duties"]:
         lists += "<h2>What it is</h2><ul>" + "".join(f"<li>{esc(d)}</li>" for d in job["duties"]) + "</ul>"
