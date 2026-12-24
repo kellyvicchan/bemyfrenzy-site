@@ -214,6 +214,21 @@ def visa_fact(job):
     return f'<div data-fact="visa" style="grid-column:1/-1"><b>Visa and citizenship</b>{esc(job["visa"])}</div>'
 
 
+def highlight_block(job, heading):
+    """BeMyFrenzy tips for this listing plus links to the matching guides"""
+    out = ""
+    if job.get("highlight"):
+        out += (f"<h2>{heading}</h2><ul>" + "".join(f"<li>{esc(t)}</li>" for t in job["highlight"])
+                + "</ul><p>These are tips from BeMyFrenzy, so use only what is true for you</p>")
+    if job.get("guides"):
+        links = []
+        for slug in job["guides"]:
+            name = re.search(r"<h1>(.*?)</h1>", read(f"guides/{slug}.html"), re.S).group(1)
+            links.append(f'<li><a href="/guides/{slug}">{name}</a></li>')
+        out += "<h2>Guides that can help</h2><ul>" + "".join(links) + "</ul>"
+    return out
+
+
 REPEATED = set()  # (title, org) pairs listed in more than one city
 
 
@@ -236,6 +251,7 @@ def job_page(shell, job, row, url, valid):
         lists += "<h2>What they look for</h2><ul>" + "".join(f"<li>{esc(r)}</li>" for r in job["requirements"]) + "</ul>"
     if job["notes"]:
         lists += "<h2>Things to keep in mind</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in job["notes"]) + "</ul>"
+    lists += highlight_block(job, "Skills and experience to highlight")
     main = f"""<main style="flex: 1 0 auto">
     <header class="page-hd"><div class="w">
       <p class="crumb"><a href="/">BeMyFrenzy</a> · <a href="/opportunities">Frenzy Board</a></p>
@@ -296,6 +312,8 @@ def listing_page(shell, job, row, url, valid):
         lists += "<h2>Requirements</h2><ul>" + "".join(f"<li>{esc(r)}</li>" for r in job["requirements"]) + "</ul>"
     if job["notes"]:
         lists += "<h2>Things to keep in mind</h2><ul>" + "".join(f"<li>{esc(n)}</li>" for n in job["notes"]) + "</ul>"
+    lists += highlight_block(job, "What to highlight in your application" if row["lane"] == "vend"
+                             else "Skills and experience to highlight")
     go = "Apply on the organizer's page" if not row["href"].startswith("https://x.com") else "Open the post on X"
     main = f"""<main style="flex: 1 0 auto">
     <header class="page-hd"><div class="w">
@@ -422,6 +440,8 @@ def main():
             continue
         is_job = row["paid"] == "1" and "locations" in job
         slugs.add(job["slug"])
+        if not job.get("highlight"):
+            print(f'  reminder: {row["title"]} has no highlight tips or guides')
         built.append((job, (row, valid, ("/jobs/" if is_job else "/listings/") + job["slug"])))
 
     outputs = {}

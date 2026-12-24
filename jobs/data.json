@@ -1,5 +1,5 @@
 {
- "_about": "Details for listing pages. Keyed by the listing's link on the Frenzy Board without the utm query, plus #name when two rows share a link (then rowTitle, or title, must match the row's title). Paid rows (data-paid=\"1\") get a job page at /jobs/<slug> with JobPosting markup. Every other row gets a listing page at /listings/<slug> with facts, what it is, requirements and things to keep in mind. Optional until (YYYY-MM-DD) removes a listing page after the event. Run python3 scripts/build_jobs.py after every board edit. Write facts seen on the organizer's own page only, in your own words. Copy rules apply (Kpop, no dashes, no colons or semicolons in visible text). Every entry has visa, the visa, work authorization or citizenship rule as the organizer states it (or that none is stated), shown as the Visa and citizenship line on the page. visaLd, only when the employer states a work authorization rule, goes into JobPosting as eligibilityToWorkRequirement. Optional applyOn sets the apply button text on job pages when the posting lives on another site, for example \"Playbill\" gives Apply on Playbill.",
+ "_about": "Details for listing pages. Keyed by the listing's link on the Frenzy Board without the utm query, plus #name when two rows share a link (then rowTitle, or title, must match the row's title). Paid rows (data-paid=\"1\") get a job page at /jobs/<slug> with JobPosting markup. Every other row gets a listing page at /listings/<slug> with facts, what it is, requirements and things to keep in mind. Optional until (YYYY-MM-DD) removes a listing page after the event. Run python3 scripts/build_jobs.py after every board edit. Write facts seen on the organizer's own page only, in your own words. Copy rules apply (Kpop, no dashes, no colons or semicolons in visible text). Every entry has visa, the visa, work authorization or citizenship rule as the organizer states it (or that none is stated), shown as the Visa and citizenship line on the page. visaLd, only when the employer states a work authorization rule, goes into JobPosting as eligibilityToWorkRequirement. Optional applyOn sets the apply button text on job pages when the posting lives on another site, for example \"Playbill\" gives Apply on Playbill. Optional highlight (three short lines of BeMyFrenzy advice on what skills and experience to show, written for that listing, never copied between listings) and guides (one or two slugs from /guides) build the section on what to highlight and the matching guide links. The build prints a reminder for listings without them.",
  "jobs": {
   "https://kpexevents.com/crew/": {
    "slug": "kpex-convention-crew-nyc",
@@ -38,7 +38,16 @@
     "KPEX says applicants hear back by April 5"
    ],
    "visa": "Must be eligible to work in the U.S. Crew fill out employment eligibility forms before the event",
-   "visaLd": "Must be eligible to work in the United States"
+   "visaLd": "Must be eligible to work in the United States",
+   "highlight": [
+    "Any time you managed a line, a door or a busy crowd, with the size of the event",
+    "Stage, sound or front desk shifts, including school and church events",
+    "That you can work all three days, since steady availability is easy for them to say yes to"
+   ],
+   "guides": [
+    "work-at-a-kpop-convention",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://kpexevents.com/interpreters/": {
    "slug": "kpex-korean-english-interpreters-nyc",
@@ -79,7 +88,16 @@
     "Travel and housing are not provided",
     "Interviews take place in March and April"
    ],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Your TOPIK level or a clear example of live interpreting, with who it was for",
+    "Moments when you kept both sides calm while translating fast",
+    "Groups, shows and fandom terms you can explain in both languages without notes"
+   ],
+   "guides": [
+    "kpop-translator-or-subtitler",
+    "work-at-a-kpop-convention"
+   ]
   },
   "https://ats.rippling.com/hello82-careers/jobs/315ff106-711d-4ce1-92b6-79a5ad1618e5": {
    "slug": "hello82-retail-marketing-associate-los-angeles",
@@ -117,7 +135,16 @@
     "Comfort with Google Workspace and Slack"
    ],
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "A launch or campaign you kept on schedule, and how many moving parts it had",
+    "Two or three short videos you edited yourself, with the tool you used",
+    "Any work with a store, a retailer or a brand partner"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://ats.rippling.com/hello82-careers/jobs/575648c1-27db-4ece-ba95-33fc59eded90": {
    "slug": "hello82-distribution-operations-associate-anaheim",
@@ -155,7 +182,16 @@
     "A high school diploma or equivalent"
    ],
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Spreadsheets you kept accurate, such as stock lists or group order trackers",
+    "Shopify or shipping tools you have used, by name",
+    "A shipping problem you solved, and how you use Korean at work or in daily life"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://ats.rippling.com/hello82-careers/jobs/4a0c1428-9019-4f11-99b2-2a5f2256e4b5": {
    "slug": "hello82-nyc-fan-space-community-manager",
@@ -193,7 +229,16 @@
     "A real interest in Kpop, with Korean a plus"
    ],
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Team size and sales results from any store or space you managed",
+    "Events you planned from idea to clean up, with turnout",
+    "One example of coaching someone who then did better"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "kpop-jobs-nyc"
+   ]
   },
   "https://ats.rippling.com/hello82-careers/jobs/153dcd76-4240-4828-b234-012ecc8a9dac": {
    "slug": "hello82-customer-experience-intern-los-angeles",
@@ -233,7 +278,16 @@
     "Studying toward a business related degree, with some weekend flexibility"
    ],
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "A tricky customer message you handled well, and what you wrote",
+    "How many tickets, orders or customers you dealt with in a shift",
+    "Coursework or a project that used reports or ad results"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://career.makestarcorp.com/job_posting/vbP6fYi2": {
    "slug": "makestar-fansign-event-staff",
@@ -277,7 +331,16 @@
     "Evening and weekend availability may be needed",
     "MAKESTAR says it recruits on a rolling basis"
    ],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Fansigns, pop ups, cupsleeve days or concerts you have helped run",
+    "A time you kept a line fair and friendly when people were stressed",
+    "Korean and English, with the level you can really use with guests"
+   ],
+   "guides": [
+    "work-at-a-kpop-convention",
+    "kpop-jobs-nyc"
+   ]
   },
   "https://dive-studios.app.loxo.co/job/MzQ1NzEtOWQ0OGtvYjNxN3hvbmJiOA==": {
    "slug": "dive-studios-account-executive-influencer-marketing-new-york",
@@ -311,7 +374,16 @@
     "Strong pitching and negotiation"
    ],
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Revenue you brought in and the size of the deals you closed",
+    "Creator campaigns you sold, with the brand type and the result",
+    "How you would explain a Kpop audience to a brand that has never tried one"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://www.kpop.exchange/pages/careers#sales": {
    "slug": "kpop-exchange-sales-associate-aurora",
@@ -349,7 +421,16 @@
    "notes": [
     "Availability on weekends and holidays is needed"
    ],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Sales goals you met and products you know how to recommend",
+    "Collecting experience, such as albums, cards or vinyl, told from a buyer's side",
+    "A link to a Reel or TikTok where you are on camera"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://www.kpop.exchange/pages/careers#operations": {
    "slug": "kpop-exchange-operations-associate-denver",
@@ -383,7 +464,16 @@
     "Live in the Denver area"
    ],
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Orders packed or shipped in a day, and how you avoided mistakes",
+    "Inventory counts you were trusted with",
+    "Product videos you made, even for a personal account"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://careers.kpopnara.com/jobs/f3411738-cfd5-48d5-a2c4-59a5590797ef": {
    "slug": "kpop-nara-sales-associate-new-york",
@@ -413,7 +503,16 @@
    "duties": "KPOPNARA_ASSOCIATE",
    "requirements": "KPOPNARA_REQ",
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Cash handling and register systems you have used",
+    "How you help a parent or gift buyer who does not know the group",
+    "Weekend and release day availability, if you have it"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "kpop-jobs-nyc"
+   ]
   },
   "https://careers.kpopnara.com/jobs/c74778b5-4f7a-4985-b269-272e842bffbd": {
    "slug": "kpop-nara-seasonal-sales-associate-east-rutherford",
@@ -444,7 +543,16 @@
    "duties": "KPOPNARA_ASSOCIATE",
    "requirements": "KPOPNARA_REQ",
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Holiday or short term retail work where you learned the job quickly",
+    "Restocking and tidying a busy floor while helping customers",
+    "The exact dates you can work, since this is a seasonal role"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "spot-fake-kpop-jobs"
+   ]
   },
   "https://careers.kpopnara.com/jobs/3ca5212e-7986-4d84-9e39-ca861aaaaba4": {
    "slug": "kpop-nara-sales-associate-san-francisco",
@@ -474,7 +582,16 @@
    "duties": "KPOPNARA_ASSOCIATE",
    "requirements": "KPOPNARA_REQ",
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Retail or café shifts where you spoke with many kinds of customers",
+    "Displays you set up, with a photo if you have one",
+    "How you keep up with new releases without being asked"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://careers.kpopnara.com/jobs/8b8eb757-ef4e-44f4-83fa-90550faa894d": {
    "slug": "kpop-nara-shift-leader-boston",
@@ -513,7 +630,16 @@
     "Able to adapt when priorities change"
    ],
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Shifts you opened, closed or led, and how many people were on them",
+    "A busy launch or sale day you kept under control",
+    "How you handle a complaint so the customer comes back"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://careers.kpopnara.com/jobs/f11c1c11-5901-4d06-baad-b81eaef7e36a": {
    "slug": "kpop-nara-sales-associate-boston",
@@ -543,7 +669,16 @@
    "duties": "KPOPNARA_ASSOCIATE",
    "requirements": "KPOPNARA_REQ",
    "notes": [],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Times you covered shifts or were known for being on time",
+    "Selling through conversation rather than pressure, with one short example",
+    "Any social posts or photos you made for a store or a club"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://subkshop.com/pages/careers#marketing": {
    "slug": "subk-shop-creative-digital-marketing-manager-garden-grove",
@@ -586,7 +721,16 @@
     "Some work outside normal hours"
    ],
    "visa": "Must be legally authorized to work in the U.S. and 18 or older",
-   "visaLd": "Must be legally authorized to work in the United States"
+   "visaLd": "Must be legally authorized to work in the United States",
+   "highlight": [
+    "One campaign from plan to result, with open rates, sales or reach",
+    "A portfolio that shows design and copy side by side",
+    "Shopify pages or email flows you built or improved"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "design-original-kpop-merch"
+   ]
   },
   "https://subkshop.com/pages/careers#warehouse": {
    "slug": "subk-shop-warehouse-assistant-garden-grove",
@@ -628,7 +772,16 @@
    ],
    "notes": [],
    "visa": "Must be legally authorized to work in the U.S. and 18 or older",
-   "visaLd": "Must be legally authorized to work in the United States"
+   "visaLd": "Must be legally authorized to work in the United States",
+   "highlight": [
+    "Pick, pack or loading work, with your daily numbers if you know them",
+    "A clean record on accuracy and safety",
+    "How you check albums for dents and corner damage, which collectors care about"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://www.qu-entertainment.com/career": {
    "slug": "qu-entertainment-marketing-influencer-relations-assistant-munich",
@@ -660,7 +813,16 @@
    "notes": [
     "Apply by email with a short note about yourself and how you would like to help"
    ],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Creators you have contacted or worked with, and how you kept in touch",
+    "A show or event you helped promote, with what worked",
+    "Languages you can use with artists, partners and fans in Europe"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://umusic.wd5.myworkdayjobs.com/en-US/UMGUS/details/Manager--Digital-Strategy--North-America_UMG-27703": {
    "slug": "virgin-music-group-manager-digital-strategy-los-angeles",
@@ -695,7 +857,16 @@
    ],
    "requirements": [],
    "notes": [],
-   "visa": "Sponsorship is not mentioned. UMG is not enrolled in E-Verify in California or New York, so it cannot hire people whose status needs an E-Verify employer, such as STEM OPT"
+   "visa": "Sponsorship is not mentioned. UMG is not enrolled in E-Verify in California or New York, so it cannot hire people whose status needs an E-Verify employer, such as STEM OPT",
+   "highlight": [
+    "Partnerships with a platform, game or social app, and what they changed for the artist",
+    "Campaign results you can explain with plain numbers",
+    "Kpop or global artist work, since the roster includes both"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "submit-songs-to-kpop"
+   ]
   },
   "https://playbill.com/job/kpop-demon-hunters-golden-world-tour-is-seeking-dancers-specialty-performers-martial-artists/c867d9b5-7aee-4544-b937-070c9e706ddb": {
    "slug": "kpop-demon-hunters-tour-dancers-martial-artists",
@@ -736,7 +907,16 @@
     "Apply through the casting links on the posting, one for dancers and one for martial artists"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "Playbill"
+   "applyOn": "Playbill",
+   "highlight": [
+    "A short reel that opens with your strongest ten seconds",
+    "Your styles and skills listed simply, such as hip hop, aerial, taekwondo or tricking",
+    "Past tours, arena shows or long runs that prove your stamina"
+   ],
+   "guides": [
+    "kpop-auditions-outside-korea",
+    "spot-fake-kpop-jobs"
+   ]
   },
   "https://kconusa.com/careers/#sponsorships": {
    "slug": "kcon-cj-enm-coordinator-sponsorships-sales-los-angeles",
@@ -771,7 +951,16 @@
     "The KCON careers page lists open roles and sends you to CJ ENM America's ADP portal to apply",
     "Check the portal for pay, schedule and whether the role is on site"
    ],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Sponsor or partner promises you tracked and delivered",
+    "Clear decks, recaps or reports you have built",
+    "Experience at a festival or convention, from either side of the table"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-at-a-kpop-convention"
+   ]
   },
   "https://kconusa.com/careers/#finance": {
    "slug": "kcon-cj-enm-coordinator-financial-analyst-los-angeles",
@@ -807,7 +996,16 @@
     "Check the portal for pay, schedule and whether the role is on site"
    ],
    "visa": "No visa sponsorship for this role",
-   "visaLd": "Visa sponsorship is not available for this position"
+   "visaLd": "Visa sponsorship is not available for this position",
+   "highlight": [
+    "Budgets or forecasts you worked on, and your part in them",
+    "Excel skills with an example of what you built",
+    "A time you explained numbers to people who do not work in finance"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://www.choicemusicla.com/pages/join-us": {
    "slug": "choice-music-la-store-warehouse-social-media-roles",
@@ -850,7 +1048,16 @@
     "Apply by email with your application and resume, and put the position you want in the subject line",
     "The email address and application form are on the Choice Music LA join us page"
    ],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "The one role you want, matched to your closest experience",
+    "Retail, shipping or support tools you already know",
+    "Korean skills if you want the store manager role"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://www.instagram.com/p/DgXUhsrCDWN/": {
    "slug": "tokkipop-kpop-retail-assistant-southampton",
@@ -885,7 +1092,16 @@
     "Apply by email. The address and details are in TokkiPop's Instagram post",
     "This is a new store, so ask about opening date and hours when you apply"
    ],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Reliability, such as a school role, volunteering or a regular commitment",
+    "Times you helped people choose something or feel welcome",
+    "What you know about albums, versions and photocards, in simple words"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "start-a-kpop-club"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4495235535/": {
    "slug": "hybe-americas-assistant-artist-operations-santa-monica",
@@ -925,7 +1141,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Calendars and travel you managed, and how often plans changed",
+    "Korean and English used at work, in writing and on calls",
+    "Proof that you can keep private information private"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-on-a-kpop-tour-crew"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4503746361/": {
    "slug": "hybe-americas-accounts-payable-accounting-coordinator-santa-monica",
@@ -969,7 +1194,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Invoice volume you handled each week or month",
+    "The accounting systems you know, by name",
+    "A vendor or 1099 problem you cleaned up"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4503754375/": {
    "slug": "hybe-americas-cards-expenses-accounting-coordinator-santa-monica",
@@ -1012,7 +1246,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Expense reports processed each month and your error rate, if you track it",
+    "Concur or a similar tool, and what you did in it",
+    "Helping people follow a policy without making it awkward"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4494694595/": {
    "slug": "hybe-americas-executive-assistant-finance-santa-monica",
@@ -1054,7 +1297,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "The level and number of leaders you have supported",
+    "A complicated trip or board meeting you pulled together",
+    "How you decide what reaches an executive and what can wait"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4496588916/": {
    "slug": "hybe-americas-product-strategy-development-associate-santa-monica",
@@ -1095,7 +1347,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Products you helped bring to market, with the price and how they sold",
+    "How you use trend or sales data to choose a range",
+    "Korean and English in product talks, not only in conversation"
+   ],
+   "guides": [
+    "design-original-kpop-merch",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4494408785/": {
    "slug": "hybe-americas-associate-commerce-strategy-operations-santa-monica",
@@ -1136,7 +1397,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Orders you managed across time zones",
+    "Import or export paperwork you understand",
+    "A stock delay you caught early, and what it saved"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4496700421/": {
    "slug": "hybe-americas-associate-merchandising-manager-santa-monica",
@@ -1177,7 +1447,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Merchandise plans you owned, with the size of the range",
+    "Forecasts that turned out close to real sales",
+    "Working in Korean and English with a head office or supplier"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "design-original-kpop-merch"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4495205097/": {
    "slug": "hybe-americas-assistant-manager-artist-operations-los-angeles",
@@ -1217,7 +1496,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Trips you ran with talent, including cities and team size",
+    "A decision you made on site when nobody senior was there",
+    "Calm examples, since this role stands in for a manager"
+   ],
+   "guides": [
+    "work-on-a-kpop-tour-crew",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4496597583/": {
    "slug": "hybe-americas-associate-production-manager-santa-monica",
@@ -1259,7 +1547,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Suppliers you found and terms you improved",
+    "Cost, quality or lead time changes you can measure",
+    "Materials and finishes you know well, with samples or photos"
+   ],
+   "guides": [
+    "design-original-kpop-merch",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4494686905/": {
    "slug": "hybe-americas-senior-designer-santa-monica",
@@ -1299,7 +1596,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "One campaign shown across screen, print and physical space",
+    "Your exact part when the work was done by a team",
+    "How you keep files organized so others can use them"
+   ],
+   "guides": [
+    "design-original-kpop-merch",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4495204270/": {
    "slug": "hybe-americas-product-designer-santa-monica",
@@ -1341,7 +1647,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Three products with the sketch, the tech pack and the final item",
+    "Sell through or reorder numbers for your designs",
+    "A concept you turned into something fans would wear every day"
+   ],
+   "guides": [
+    "design-original-kpop-merch",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4494686937/": {
    "slug": "hybe-americas-manager-artist-operations-santa-monica",
@@ -1381,7 +1696,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Teams you led on the road and how you planned their rest",
+    "Tours or promo runs you managed, with the number of stops",
+    "How you train new staff to work near artists"
+   ],
+   "guides": [
+    "work-on-a-kpop-tour-crew",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4494696512/": {
    "slug": "hybe-americas-social-media-video-content-creator-santa-monica",
@@ -1422,7 +1746,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "A reel of short vertical videos, with the hook in the first two seconds",
+    "Views, watch time or shares that came from your edits",
+    "How quickly you can turn a shoot into a finished post"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "kpop-concert-photographer"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4494698525/": {
    "slug": "hybe-americas-senior-photo-specialist-santa-monica",
@@ -1462,7 +1795,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "A tight portfolio with both live shows and portraits",
+    "Fast delivery, such as same night selects",
+    "References from artists or teams who trusted you backstage"
+   ],
+   "guides": [
+    "kpop-concert-photographer",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4494418061/": {
    "slug": "hybe-americas-live-production-project-manager-santa-monica",
@@ -1502,7 +1844,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Budgets you controlled, and how close you finished to plan",
+    "Stage builds or load outs you supervised, with crew size",
+    "A vendor problem you fixed before doors opened"
+   ],
+   "guides": [
+    "work-on-a-kpop-tour-crew",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4494690804/": {
    "slug": "hybe-americas-senior-marketing-manager-santa-monica",
@@ -1542,7 +1893,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "An album or single campaign you led, with the goal and the result",
+    "Work across several countries or languages",
+    "How you grew an audience between releases"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "submit-songs-to-kpop"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4494699442/": {
    "slug": "hybe-americas-senior-art-director-evergreen-content-social-santa-monica",
@@ -1583,7 +1943,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "A series you directed, not only single videos",
+    "Team size and budgets you were responsible for",
+    "Ideas for keeping fans interested when there is no new music"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "kpop-concert-photographer"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4495201262/": {
    "slug": "hybe-americas-manager-fpa-santa-monica",
@@ -1623,7 +1992,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "Cost models you built and who used them",
+    "Savings you found, with the amount",
+    "Working with several business units that wanted different answers"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4504157300/": {
    "slug": "hybe-americas-director-business-operations-analytics-santa-monica",
@@ -1664,7 +2042,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "A decision that leaders made because of your analysis",
+    "Streaming, sales or audience data you know how to read",
+    "Korean and English at a business level, with examples"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "submit-songs-to-kpop"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4495202187/": {
    "slug": "hybe-americas-vp-svp-tour-business-santa-monica",
@@ -1704,7 +2091,16 @@
     "HYBE Americas posts this role on LinkedIn. Apply there or through the HYBE careers page it links to"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "International tours you were accountable for, with scale and results",
+    "Promoters, venues and agencies you have worked with for years",
+    "How you built and kept a senior team"
+   ],
+   "guides": [
+    "work-on-a-kpop-tour-crew",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://www.linkedin.com/jobs/view/4503028826/": {
    "slug": "weverse-america-hr-manager-santa-monica",
@@ -1747,7 +2143,16 @@
     "Weverse America posts this role on LinkedIn and takes applications off LinkedIn through its own link"
    ],
    "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
-   "applyOn": "LinkedIn"
+   "applyOn": "LinkedIn",
+   "highlight": [
+    "HR you built from the ground up, or for a U.S. team of a global company",
+    "Hiring, retention or payroll results with numbers",
+    "Employment law topics you handle often, such as California rules"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://apply.workable.com/odk-media/j/69427BE919/": {
    "slug": "odk-media-community-seo-intern-irvine",
@@ -1784,7 +2189,16 @@
      "Internship"
     ]
    ],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "A page, account or community you helped grow",
+    "Basic SEO work, such as titles, keywords or a blog post that ranked",
+    "Korean dramas or anime you can talk about like a viewer and a marketer"
+   ],
+   "guides": [
+    "write-for-a-kpop-publication",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://form.kooky.io/crew-open-call#crew": {
    "slug": "kooky-kpop-tour-crew-open-call",
@@ -1824,7 +2238,16 @@
     ]
    ],
    "rowTitle": "Tour crew open call",
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "One main role, with the shows and venue sizes you have worked",
+    "Gear, consoles or systems you can run alone",
+    "Your home city, passport status and how far you can travel"
+   ],
+   "guides": [
+    "work-on-a-kpop-tour-crew",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://form.kooky.io/crew-open-call#creators": {
    "slug": "kooky-kpop-tour-content-creators-open-call",
@@ -1864,7 +2287,16 @@
     ]
    ],
    "rowTitle": "Tour content creators open call",
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Three links to your best concert or artist content",
+    "Your audience and what they respond to, not only the follower count",
+    "Cities where you can cover a show at short notice"
+   ],
+   "guides": [
+    "kpop-concert-photographer",
+    "write-for-a-kpop-publication"
+   ]
   },
   "https://starlostevents.carrd.co": {
    "slug": "starlost-stray-kids-cupsleeve-vendors-west-covina",
@@ -1902,7 +2334,16 @@
     ]
    ],
    "until": "2027-02-13",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "Items that suit Hyunjin and Bang Chan fans without using official photos",
+    "Clear photos of your table from a past event, or a test setup at home",
+    "That you have your own table and can set up without help"
+   ],
+   "guides": [
+    "vending-at-kpop-events",
+    "design-original-kpop-merch"
+   ]
   },
   "https://tiff.net/themarket/programming/cj-and-tiff-and-kofic-k-story-fund": {
    "slug": "cj-tiff-kofic-k-story-fund-screenwriters",
@@ -1943,7 +2384,16 @@
      "Free to apply"
     ]
    ],
-   "visa": "For Korean American and Korean Canadian writers 18 or older. You need proof that you live in the U.S. or Canada, but you do not have to be a citizen or permanent resident"
+   "visa": "For Korean American and Korean Canadian writers 18 or older. You need proof that you live in the U.S. or Canada, but you do not have to be a citizen or permanent resident",
+   "highlight": [
+    "The one line idea of your film and why it has to be you who writes it",
+    "Past scripts, shorts or readings, even small ones",
+    "What you want from a mentor, in specific terms"
+   ],
+   "guides": [
+    "submit-songs-to-kpop",
+    "write-for-a-kpop-publication"
+   ]
   },
   "https://www.eventeny.com/events/vendor/?id=49676": {
    "slug": "athens-asian-lunar-festival-stage-performers",
@@ -1984,7 +2434,16 @@
      "Free to apply"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "A video of a full number in one take",
+    "Family friendly songs and outfits, listed up front",
+    "Outdoor or festival stages you have handled, with your group size"
+   ],
+   "guides": [
+    "run-a-random-play-dance",
+    "host-a-convention-panel-or-meetup"
+   ]
   },
   "https://www.eventeny.com/events/vendor/?id=49678": {
    "slug": "athens-asian-lunar-festival-arts-crafts-vendors",
@@ -2024,7 +2483,16 @@
      "Handmade vendor booth"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "How each item is made by hand, with a photo of the process",
+    "A full booth photo with tent, tables and signs",
+    "Outdoor markets you have done and how you handle wind and rain"
+   ],
+   "guides": [
+    "vending-at-kpop-events",
+    "design-original-kpop-merch"
+   ]
   },
   "https://www.eventeny.com/events/applications/application/?id=8635": {
    "slug": "animeverse-houston-idol-showcase-performers",
@@ -2064,7 +2532,16 @@
      "Free to apply"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "A clean stage video with everyone in frame",
+    "What makes your act different, in one sentence",
+    "Past convention sets, with timing that fits three to four minutes"
+   ],
+   "guides": [
+    "run-a-random-play-dance",
+    "host-a-convention-panel-or-meetup"
+   ]
   },
   "https://kpexevents.com/artistalley/": {
    "slug": "kpex-artist-alley-tables-javits-nyc",
@@ -2107,7 +2584,16 @@
      "Artist alley table"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "Work with a clear Korean or Korean American theme",
+    "A short note that every piece is your own drawing, with no AI",
+    "Insurance and past artist alleys, if you have them"
+   ],
+   "guides": [
+    "vending-at-kpop-events",
+    "design-original-kpop-merch"
+   ]
   },
   "https://kpexevents.com/dancestage/": {
    "slug": "kpex-dance-stage-showcase-random-play-dance-nyc",
@@ -2145,7 +2631,16 @@
      "Free to apply"
     ]
    ],
-   "visa": "None listed. KPEX does not cover travel or housing"
+   "visa": "None listed. KPEX does not cover travel or housing",
+   "highlight": [
+    "For teams, a recent performance video and your group size",
+    "For hosts, a sample playlist and how you keep dancers safe",
+    "Crowds you have led before, with a rough number"
+   ],
+   "guides": [
+    "run-a-random-play-dance",
+    "host-a-convention-panel-or-meetup"
+   ]
   },
   "https://kpexevents.com/panelapplication/": {
    "slug": "kpex-panel-applications-nyc",
@@ -2184,7 +2679,16 @@
     ]
    ],
    "rowTitle": "Panels",
-   "visa": "None listed. KPEX does not cover travel or housing"
+   "visa": "None listed. KPEX does not cover travel or housing",
+   "highlight": [
+    "What people will learn or do by the end",
+    "Why you know the subject, through work, study or long practice",
+    "A clip of you speaking, even from a class or a stream"
+   ],
+   "guides": [
+    "host-a-convention-panel-or-meetup",
+    "write-for-a-kpop-publication"
+   ]
   },
   "https://kpexevents.com/fandommeetups/": {
    "slug": "kpex-fandom-meetups-nyc",
@@ -2222,7 +2726,16 @@
     ]
    ],
    "rowTitle": "Fandom meetups",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "The fandom or theme, and why its fans want to meet",
+    "One easy activity you will bring",
+    "Meetups, trades or cupsleeve days you have run"
+   ],
+   "guides": [
+    "host-a-convention-panel-or-meetup",
+    "start-a-kpop-club"
+   ]
   },
   "https://kpexevents.com/creatortickets/": {
    "slug": "kpex-free-creator-badge-nyc",
@@ -2262,7 +2775,16 @@
      "Free"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "Your strongest platform first, with a current follower count",
+    "Recent posts about Korean pop culture, not older or unrelated ones",
+    "What you plan to cover on each day of the event"
+   ],
+   "guides": [
+    "write-for-a-kpop-publication",
+    "kpop-concert-photographer"
+   ]
   },
   "https://www.eventeny.com/events/applications/application/?id=8573": {
    "slug": "permian-basin-comic-con-idol-showcase-performers",
@@ -2302,7 +2824,16 @@
      "Free to apply"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "A performance video with clear sound",
+    "Your song list, checked for PG 13 lyrics",
+    "How quickly your group can set up with basic sound only"
+   ],
+   "guides": [
+    "run-a-random-play-dance",
+    "host-a-convention-panel-or-meetup"
+   ]
   },
   "https://audition.smtown.com/#toronto": {
    "slug": "sm-entertainment-global-audition-toronto",
@@ -2342,7 +2873,16 @@
     ]
    ],
    "rowTitle": "Global Audition, Toronto on Mar 20",
-   "visa": "Not listed for the Global Audition. SM's audition FAQ says its online auditions are open to any nationality"
+   "visa": "Not listed for the Global Audition. SM's audition FAQ says its online auditions are open to any nationality",
+   "highlight": [
+    "One category where you are strongest, with a second piece ready",
+    "Training you have done, such as classes, choir or a dance crew",
+    "A performance that shows your own tone or style, not a copy of an idol"
+   ],
+   "guides": [
+    "kpop-auditions-outside-korea",
+    "spot-fake-kpop-jobs"
+   ]
   },
   "https://audition.smtown.com/#jersey": {
    "slug": "sm-entertainment-global-audition-new-jersey",
@@ -2382,7 +2922,16 @@
     ]
    ],
    "rowTitle": "Global Audition, New Jersey on Mar 27",
-   "visa": "Not listed for the Global Audition. SM's audition FAQ says its online auditions are open to any nationality"
+   "visa": "Not listed for the Global Audition. SM's audition FAQ says its online auditions are open to any nationality",
+   "highlight": [
+    "A song or routine you can do well even when nervous",
+    "Stage time from school shows, competitions or cover teams",
+    "Quick learning, since you may be asked to try something new"
+   ],
+   "guides": [
+    "kpop-auditions-outside-korea",
+    "spot-fake-kpop-jobs"
+   ]
   },
   "https://audition.smtown.com/#angeles": {
    "slug": "sm-entertainment-global-audition-los-angeles",
@@ -2422,7 +2971,16 @@
     ]
    ],
    "rowTitle": "Global Audition, Los Angeles on Apr 3",
-   "visa": "Not listed for the Global Audition. SM's audition FAQ says its online auditions are open to any nationality"
+   "visa": "Not listed for the Global Audition. SM's audition FAQ says its online auditions are open to any nationality",
+   "highlight": [
+    "A short piece that gets to your best moment early",
+    "Skills beyond your main category, such as languages or an instrument",
+    "Being yourself in the introduction, with your name and age said clearly"
+   ],
+   "guides": [
+    "kpop-auditions-outside-korea",
+    "spot-fake-kpop-jobs"
+   ]
   },
   "https://www.qu-entertainment.com/career#intern": {
    "slug": "qu-entertainment-event-management-intern-munich",
@@ -2461,7 +3019,16 @@
     ]
    ],
    "rowTitle": "Event Management Intern",
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Any event you helped plan, from a school show to a cupsleeve day",
+    "Lists, schedules or budgets you kept",
+    "Why live shows interest you more than the artists themselves"
+   ],
+   "guides": [
+    "work-on-a-kpop-tour-crew",
+    "work-at-a-kpop-convention"
+   ]
   },
   "https://nolae.eu/pages/nolae-family": {
    "slug": "nolae-kpop-shop-internships-freelance-berlin",
@@ -2498,7 +3065,16 @@
      "Internship or freelance"
     ]
    ],
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "The area you want to join, named in the first line",
+    "A project that fits it, such as a site, a design or a campaign",
+    "What you notice about shopping for Kpop online, and one idea to improve it"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "design-original-kpop-merch"
+   ]
   },
   "https://umusic.wd5.myworkdayjobs.com/en-US/UMGUS/details/Universal-Music-Group-2027-Summer-Internship-Program--Brand---Label-Opportunities--Creative--Multiple-Locations--CA--FL--NY---TN-_UMG-28540": {
    "slug": "umg-republic-records-artist-label-partnerships-summer-2027-intern",
@@ -2539,7 +3115,16 @@
    },
    "payText": "$15 to $20 an hour",
    "visa": "Must be legally authorized to work in the U.S. without visa sponsorship now or later, including H-1B, CPT and OPT. Must also be enrolled at a U.S. college",
-   "visaLd": "Must be legally authorized to work in the U.S. and not require visa sponsorship now or in the future, including H-1B, CPT and OPT"
+   "visaLd": "Must be legally authorized to work in the U.S. and not require visa sponsorship now or in the future, including H-1B, CPT and OPT",
+   "highlight": [
+    "A campaign idea you carried out for a club, a class or your own account",
+    "How you follow Kpop releases as a marketer would",
+    "Photoshop or similar work, with one or two samples"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-in-kpop-outside-korea"
+   ]
   },
   "https://koreasociety.org/about-us/internships-careers#internships": {
    "slug": "korea-society-internships-nyc",
@@ -2579,7 +3164,16 @@
     ]
    ],
    "rowTitle": "Internships",
-   "visa": "The Korea Society does not provide visa support for its Art and Culture, Business and Economics, or Policy internships. The other internships do not say"
+   "visa": "The Korea Society does not provide visa support for its Art and Culture, Business and Economics, or Policy internships. The other internships do not say",
+   "highlight": [
+    "The department you want and a class or project that fits it",
+    "Writing or research samples that are short and clean",
+    "Your interest in Korea beyond pop culture, such as history, policy or language"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "write-for-a-kpop-publication"
+   ]
   },
   "https://koreasociety.org/about-us/internships-careers#media": {
    "slug": "korea-society-photography-video-design-internships-nyc",
@@ -2619,7 +3213,16 @@
     ]
    ],
    "rowTitle": "Photography, video production and design internships",
-   "visa": "Not mentioned for these internships. Other Korea Society internships say it does not provide visa support, so ask first if you need it"
+   "visa": "Not mentioned for these internships. Other Korea Society internships say it does not provide visa support, so ask first if you need it",
+   "highlight": [
+    "Event photos or videos taken in ordinary indoor light",
+    "Editing tools you use, with before and after examples",
+    "Work made for a client or a group with a deadline"
+   ],
+   "guides": [
+    "kpop-concert-photographer",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://mezzentertainment.com/internships/": {
    "slug": "mezz-entertainment-music-internships-remote",
@@ -2660,7 +3263,16 @@
      "15 to 20 a week"
     ]
    ],
-   "visa": "Not mentioned. You need to be a student who can get school credit or grants"
+   "visa": "Not mentioned. You need to be a student who can get school credit or grants",
+   "highlight": [
+    "Emails or pitches you wrote that got a yes",
+    "Shows, artists or events you helped promote",
+    "How you will manage 15 to 20 hours a week around classes"
+   ],
+   "guides": [
+    "write-a-resume-for-a-kpop-company",
+    "work-on-a-kpop-tour-crew"
+   ]
   },
   "https://contribute.viki.com": {
    "slug": "viki-kdrama-subtitle-volunteers",
@@ -2697,7 +3309,16 @@
      "Fan subtitle team"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "Languages you read well, and which way you translate",
+    "Patience with timing and small details, which matters for segmenting",
+    "The hours you can give each week, so a team can plan around you"
+   ],
+   "guides": [
+    "kpop-translator-or-subtitler",
+    "write-for-a-kpop-publication"
+   ]
   },
   "https://www.tinygmusic.com/general-7#volunteers": {
    "slug": "tinygmusic-event-volunteers-uk-portugal",
@@ -2735,7 +3356,16 @@
     ]
    ],
    "rowTitle": "Event volunteers",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "Cities you can reach and the dates you are free",
+    "Helping at gigs, fairs or sports days",
+    "Languages you speak, since fans travel to these events"
+   ],
+   "guides": [
+    "work-at-a-kpop-convention",
+    "start-a-kpop-club"
+   ]
   },
   "https://www.tinygmusic.com/general-7#photographers": {
    "slug": "tinygmusic-event-photographers",
@@ -2773,7 +3403,16 @@
     ]
    ],
    "rowTitle": "Event photographers",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "Low light photos from real shows",
+    "How soon after an event you can send edited images",
+    "Festivals or club nights you have covered"
+   ],
+   "guides": [
+    "kpop-concert-photographer",
+    "write-for-a-kpop-publication"
+   ]
   },
   "https://www.tinygmusic.com/general-7#writers": {
    "slug": "tinygmusic-writers-translators-designers-video-editors",
@@ -2814,7 +3453,16 @@
     ]
    ],
    "rowTitle": "Writers, translators, designers and video editors",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "One role, with two samples that match it",
+    "Language pairs you can work in, if you translate",
+    "Regular availability, since a newsletter runs every month"
+   ],
+   "guides": [
+    "write-for-a-kpop-publication",
+    "kpop-translator-or-subtitler"
+   ]
   },
   "https://www.kpopwise.com/p/write-with-us.html#photographers": {
    "slug": "kpopwise-concert-photographers",
@@ -2853,7 +3501,16 @@
     ]
    ],
    "rowTitle": "Concert photographers",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "Your camera and lenses, and the lowest light you have worked in",
+    "Shows from several artists, to prove wider Kpop knowledge",
+    "A short written caption or review, if you want to do both jobs"
+   ],
+   "guides": [
+    "kpop-concert-photographer",
+    "write-for-a-kpop-publication"
+   ]
   },
   "https://www.kpopwise.com/p/write-with-us.html#writers": {
    "slug": "kpopwise-writers-translators-video-editors",
@@ -2893,7 +3550,16 @@
     ]
    ],
    "rowTitle": "Writers, translators and video editors",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "A review or feature that covers a less famous artist",
+    "For translators, a short interview clip you translated",
+    "For editors, a vertical video under a minute"
+   ],
+   "guides": [
+    "write-for-a-kpop-publication",
+    "kpop-translator-or-subtitler"
+   ]
   },
   "https://www.hallyulife.com/join-the-team#photographers": {
    "slug": "hallyulife-concert-photographers",
@@ -2931,7 +3597,16 @@
     ]
    ],
    "rowTitle": "Concert photographers",
-   "visa": "Open to photographers worldwide except the Philippines"
+   "visa": "Open to photographers worldwide except the Philippines",
+   "highlight": [
+    "Your city and the venues you can get to",
+    "Ten strong photos rather than a full gallery",
+    "Press or event work where you followed strict rules"
+   ],
+   "guides": [
+    "kpop-concert-photographer",
+    "write-for-a-kpop-publication"
+   ]
   },
   "https://www.hallyulife.com/join-the-team#writers": {
    "slug": "hallyulife-contributing-writers",
@@ -2970,7 +3645,16 @@
     ]
    ],
    "rowTitle": "Contributing writers",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "A lifestyle or Kdrama sample, since the site covers more than music",
+    "Ideas for three articles you could write this month",
+    "Live posting from an event, if you have done it"
+   ],
+   "guides": [
+    "write-for-a-kpop-publication",
+    "kpop-concert-photographer"
+   ]
   },
   "https://unitedkpop.com/apply/": {
    "slug": "unitedkpop-writers-contributors",
@@ -3006,7 +3690,16 @@
      "Writer"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "A clean writing sample with your own point of view",
+    "Shows and events you can reach in the UK or Europe",
+    "A professional reason for joining, beyond meeting idols"
+   ],
+   "guides": [
+    "write-for-a-kpop-publication",
+    "kpop-translator-or-subtitler"
+   ]
   },
   "https://www.kpopangel.com/join-us": {
    "slug": "kpopangel-news-writers-content-marketing",
@@ -3046,7 +3739,16 @@
      "Flexible"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "A news piece with links to the first source",
+    "A content calendar or account you kept going for months",
+    "The hours you can give each week, matched to the role"
+   ],
+   "guides": [
+    "write-for-a-kpop-publication",
+    "spot-fake-kpop-jobs"
+   ]
   },
   "https://www.officialkevents.com/careers": {
    "slug": "officialkevents-djs-photographers-promoters",
@@ -3083,7 +3785,16 @@
      "Club night team"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "For DJs, a mix that moves between Kpop eras",
+    "For photographers, club photos with real crowd energy",
+    "For promoters, your city, your network and how many people you can bring"
+   ],
+   "guides": [
+    "kpop-concert-photographer",
+    "work-on-a-kpop-tour-crew"
+   ]
   },
   "https://create.roblox.com/explore/licenses/4b46bb42-7677-4d7f-ae52-5a3a6c1cf9e1": {
    "slug": "roblox-kpop-demon-hunters-license",
@@ -3120,7 +3831,16 @@
      "IP license"
     ]
    ],
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "Items or games you have already published, with visits or sales",
+    "A clear idea for how the item fits your game",
+    "How you follow brand rules in your designs"
+   ],
+   "guides": [
+    "design-original-kpop-merch",
+    "submit-songs-to-kpop"
+   ]
   },
   "https://audition.jype.com/audition/auditions": {
    "slug": "jyp-entertainment-online-audition",
@@ -3161,7 +3881,16 @@
      "Regular online audition"
     ]
    ],
-   "visa": "Open to any nationality, with no age or gender limits"
+   "visa": "Open to any nationality, with no age or gender limits",
+   "highlight": [
+    "The category you do best, filmed in one clean take",
+    "Your own style in dance or vocal tone",
+    "Good light and sound, so the judges can focus on you"
+   ],
+   "guides": [
+    "kpop-auditions-outside-korea",
+    "spot-fake-kpop-jobs"
+   ]
   },
   "https://www.mnkpopconnect.com/applicationforhire#media": {
    "slug": "mnkpopconnect-photography-video-editor-interns-minnesota",
@@ -3199,7 +3928,16 @@
     ]
    ],
    "rowTitle": "Photography intern and video editor intern",
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Event photos or a short edit with music and pacing",
+    "Your gear and editing software",
+    "Evenings and weekends you can work in Minnesota"
+   ],
+   "guides": [
+    "kpop-concert-photographer",
+    "write-a-resume-for-a-kpop-company"
+   ]
   },
   "https://www.mnkpopconnect.com/applicationforhire#dance": {
    "slug": "mnkpopconnect-kpop-dance-instructors-character-performers-minnesota",
@@ -3238,7 +3976,16 @@
     ]
    ],
    "rowTitle": "Kpop dance instructors and character performers",
-   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply"
+   "visa": "Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply",
+   "highlight": [
+    "Classes or workshops you have led, with ages and group size",
+    "How you break a chorus into simple steps",
+    "Experience with children, and any checks a school may ask for"
+   ],
+   "guides": [
+    "run-a-random-play-dance",
+    "start-a-kpop-club"
+   ]
   },
   "https://taiyoucon.com/programming/k-pop-dance-showcase/": {
    "slug": "taiyou-con-kpop-dance-showcase-mesa",
@@ -3279,7 +4026,16 @@
     ]
    ],
    "until": "2027-02-20",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "A song cut to 90 seconds with a strong start and finish",
+    "Formations that fit a 24 by 12 foot stage",
+    "Clean lyrics, checked before you send the file"
+   ],
+   "guides": [
+    "run-a-random-play-dance",
+    "host-a-convention-panel-or-meetup"
+   ]
   },
   "https://linktr.ee/anpanmania": {
    "slug": "anpanmania-skz-fest-vendors-metlife",
@@ -3321,7 +4077,16 @@
     ]
    ],
    "until": "2027-06-29",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "Original products with no AI in the art, signs or packaging",
+    "Fast payment and packing, since the crowd leaves for the show",
+    "Concert day items, such as clear bag charms, fans or straps"
+   ],
+   "guides": [
+    "vending-at-kpop-events",
+    "design-original-kpop-merch"
+   ]
   },
   "https://kpexevents.com/exhibitors/": {
    "slug": "kpex-exhibitor-booths-javits-nyc",
@@ -3359,7 +4124,16 @@
     ]
    ],
    "rowTitle": "Exhibitor booths",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "What visitors can see, try or take home at your booth",
+    "The size and power needs you expect",
+    "Past expos, with visitor or sales numbers"
+   ],
+   "guides": [
+    "vending-at-kpop-events",
+    "work-at-a-kpop-convention"
+   ]
   },
   "https://docs.google.com/forms/d/e/1FAIpQLSe9zkeahFpFai6OXvX38hIjQbNAiVs45Xy6djQ0Yfq_PBWFOQ/viewform": {
    "slug": "nalmido-isanghan-kpop-market-vendors-ponce",
@@ -3398,7 +4172,16 @@
     ]
    ],
    "until": "2027-01-31",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "How your table will fit the whimsical theme",
+    "Products and prices listed in Spanish",
+    "A photo of a decorated table, even a mockup"
+   ],
+   "guides": [
+    "vending-at-kpop-events",
+    "design-original-kpop-merch"
+   ]
   },
   "https://forms.gle/k1NXYBcdH9CBAdTj8": {
    "slug": "jungwon-birthday-cupsleeve-vendors-madison-heights",
@@ -3435,7 +4218,16 @@
     ]
    ],
    "until": "2027-02-07",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "ENHYPEN themed items that are your own design",
+    "Whether you can vend on both days",
+    "Small, light products that suit a tea shop table"
+   ],
+   "guides": [
+    "vending-at-kpop-events",
+    "host-a-cupsleeve-event"
+   ]
   },
   "https://forms.gle/8WBquEaZMgmzRTC77": {
    "slug": "mas-effect-kpop-market-vendors-castle-hills",
@@ -3471,7 +4263,16 @@
     ]
    ],
    "until": "2027-02-13",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "A range that suits a small space inside a shop",
+    "Low price items that pair well with a drink",
+    "Links to your shop or past markets"
+   ],
+   "guides": [
+    "vending-at-kpop-events",
+    "design-original-kpop-merch"
+   ]
   },
   "https://x.com/jbeomsx/status/2133240017149640936": {
    "slug": "gunwook-birthday-cupsleeve-vendors-chicago",
@@ -3508,7 +4309,16 @@
     ]
    ],
    "until": "2027-01-31",
-   "visa": "None listed by the organizer"
+   "visa": "None listed by the organizer",
+   "highlight": [
+    "A short, friendly message with photos of your work",
+    "What you would sell for Gunwook fans",
+    "Your Chicago availability in January and the table space you need"
+   ],
+   "guides": [
+    "vending-at-kpop-events",
+    "host-a-cupsleeve-event"
+   ]
   },
   "https://www.aaartsalliance.org/opportunities/a4-artists-fund": {
    "slug": "a4-artists-fund-nyc",
@@ -3550,7 +4360,16 @@
      "Artist grant"
     ]
    ],
-   "visa": "No citizenship rule listed. You need a Social Security Number or ITIN and at least one year living in one of the five boroughs"
+   "visa": "No citizenship rule listed. You need a Social Security Number or ITIN and at least one year living in one of the five boroughs",
+   "highlight": [
+    "What you make and who it reaches, in plain words",
+    "Your ties to Asian American and Pacific Islander communities",
+    "What $1,000 would let you do next"
+   ],
+   "guides": [
+    "write-for-a-kpop-publication",
+    "design-original-kpop-merch"
+   ]
   }
  },
  "shared": {
