@@ -3,8 +3,8 @@
    (Ads > By ad unit) to turn each spot on. Auto ads should stay OFF in AdSense. */
 (function () {
   var CLIENT = 'ca-pub-9644831272799400';
+  /* Never put ads on pages with idol images (homepage, Highlights) */
   var SLOTS = {
-    home:  { slot: '4328349430', format: 'banner' },                                // "Homepage banner" display unit
     guide: { slot: '7126912323', format: 'banner' },                                // "Guides banner" display unit
     page:  { slot: '8875108269', format: 'banner' },                                // "Job pages" display unit (/jobs and /listings pages)
     board: { slot: '3610164135', format: 'fluid', layoutKey: '-hc-3+1f-3d+2z' }     // "Frenzy Board in-feed" unit, text only
