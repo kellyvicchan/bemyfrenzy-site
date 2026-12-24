@@ -214,6 +214,15 @@ def visa_fact(job):
     return f'<div data-fact="visa" style="grid-column:1/-1"><b>Visa and citizenship</b>{esc(job["visa"])}</div>'
 
 
+REPEATED = set()  # (title, org) pairs listed in more than one city
+
+
+def city_tag(job):
+    if (job["title"], job["org"]) in REPEATED and job.get("locations"):
+        return " in " + job["locations"][0]["city"]
+    return ""
+
+
 def job_page(shell, job, row, url, valid):
     title_full = f'{job["title"]} at {job["org"]}'
     place = place_text(job)
@@ -246,7 +255,7 @@ def job_page(shell, job, row, url, valid):
       <p class="more">Listed {esc(fmt_date(dt.date.fromisoformat(job["datePosted"])))}. <a href="/opportunities">Back to every opening on the Frenzy Board</a></p>
     </div></div></article>
   </main>"""
-    return (shell.replace("{{HEAD}}", head(f"{title_full} | BeMyFrenzy", desc, url))
+    return (shell.replace("{{HEAD}}", head(f"{title_full}{city_tag(job)} | BeMyFrenzy", desc, url))
                  .replace("{{LD}}", JOB_CSS + "\n" + json_ld(job, url, valid))
                  .replace("{{MAIN}}", main))
 
@@ -387,6 +396,8 @@ def main():
     data = json.loads(read("jobs/data.json"))
     jobs, shared = data["jobs"], data.get("shared", {})
     shell = read("scripts/job_shell.html")
+    pairs = [(j["title"], j["org"]) for j in (jobs.values() if isinstance(jobs, dict) else jobs)]
+    REPEATED.update(p for p in pairs if pairs.count(p) > 1)
     board = read("opportunities.html")
 
     built, skipped, slugs = [], [], set()

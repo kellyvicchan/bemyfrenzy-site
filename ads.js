@@ -11,10 +11,12 @@
   };
   var BOARD_AFTER = 10;       // first board ad after this many visible listings
   var BOARD_EVERY = 15;       // then another one every 15 listings
+  var BOARD_GAP = 8;          // never fewer listings than this between ads
   var BOARD_MAX = 5;          // at most this many board ads
   /* Banners are short and wide, never tall: 728x90 on computers, 468x60 on tablets, 320x50 on phones */
   var CSS = '.ad-slot{display:none}.ad-slot.ad-on{display:block}.ad-slot[hidden]{display:none}' +
     '.ad-box{text-align:center;overflow:hidden}.ad-slot:not(.ad-feed) .ad-lab{text-align:center}' +
+    '.ad-feed{background:#FFEAF1;text-align:center}' +
     'ins.fz-banner{display:inline-block;width:320px;height:50px}' +
     '@media(min-width:520px){ins.fz-banner{width:468px;height:60px}}' +
     '@media(min-width:800px){ins.fz-banner{width:728px;height:90px}}';
@@ -37,11 +39,12 @@
   s.onerror = function () { blocked = true; filled.forEach(function (el) { el.classList.remove('ad-on'); }); };  // ad blocker or network error
   document.head.appendChild(s);
 
-  /* Hide a spot (label included) when Google has no ad for it, or never answers */
+  /* Google's rules: never hide a spot that holds an ad. A spot (label included) is hidden only when
+     Google says it is unfilled, or when nothing has loaded after 10 seconds, and comes back if an ad arrives late */
   function watch(el, ins) {
     function check() {
       var v = ins.getAttribute('data-ad-status');
-      if (v === 'unfilled') el.classList.remove('ad-on');
+      if (v) el.classList.toggle('ad-on', v !== 'unfilled');
       return !!v;
     }
     new MutationObserver(check).observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
@@ -73,28 +76,33 @@
 
   spots.forEach(function (el) { if (el.dataset.slot !== 'board') fill(el); });
 
-  /* Frenzy Board: an ad after the 10th visible listing, then every 15 listings (up to 5).
-     They move with the filters and hide when there are not enough listings below them */
+  /* Frenzy Board: an ad after the 10th visible listing, then every 15 listings, 5 requests at most per page view.
+     An ad is never moved or hidden once requested (moving reloads it, hiding breaks Google's rules).
+     When a filter leaves too few listings around an ad, that ad is taken off the page and not requested again */
   var tpl = spots.filter(function (el) { return el.dataset.slot === 'board'; })[0];
   var list = tpl && tpl.parentNode;
   if (!list) return;
-  var feeds = [tpl];
+  var shell = tpl.cloneNode(true);
+  list.removeChild(tpl);
+  var asked = 0;
+  function shown(r) { return r.classList.contains('row') && r.style.display !== 'none'; }
   function place() {
-    var rows = [].slice.call(list.querySelectorAll('.row')).filter(function (r) { return r.style.display !== 'none'; });
-    for (var k = 0; k < BOARD_MAX; k++) {
-      var at = BOARD_AFTER + k * BOARD_EVERY;
-      var feed = feeds[k];
-      if (rows.length <= at) { if (feed) feed.hidden = true; continue; }
-      if (!feed) {
-        feed = tpl.cloneNode(false);
-        feed.removeAttribute('data-filled');
-        feed.className = 'ad-slot ad-feed';
-        feed.innerHTML = '<p class="ad-lab">Advertisement</p><div class="ad-box"></div>';
-        feeds[k] = feed;
-      }
-      var anchor = rows[at - 1];
-      if (anchor.nextSibling !== feed) list.insertBefore(feed, anchor.nextSibling);
-      feed.hidden = false;
+    var gap = 0, kids = [].slice.call(list.children);
+    kids.forEach(function (k) {
+      if (k.classList.contains('ad-feed')) { if (gap < BOARD_GAP) list.removeChild(k); else gap = 0; }
+      else if (shown(k)) gap++;
+    });
+    kids = [].slice.call(list.children).filter(function (k) { return k.classList.contains('ad-feed') || shown(k); });
+    var n = 0, first = true;
+    for (var i = 0; i < kids.length && asked < BOARD_MAX; i++) {
+      if (kids[i].classList.contains('ad-feed')) { n = 0; first = false; continue; }
+      n++;
+      if (n < (first ? BOARD_AFTER : BOARD_EVERY)) continue;
+      var next = kids.slice(i + 1, i + 1 + BOARD_GAP);
+      if (!next.length || next.some(function (k) { return k.classList.contains('ad-feed'); })) continue;
+      var feed = shell.cloneNode(true);
+      list.insertBefore(feed, kids[i].nextSibling);
+      asked++; n = 0; first = false;
       fill(feed);
     }
   }
