@@ -34,7 +34,12 @@ MONTHS = {m: i for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 TYPE_TEXT = {"FULL_TIME": "Full time", "PART_TIME": "Part time", "TEMPORARY": "Temporary",
              "INTERN": "Internship", "CONTRACTOR": "Contract"}
-COUNTRY = {"US": "United States", "DE": "Germany", "GB": "United Kingdom", "CA": "Canada"}
+COUNTRY = {"US": "United States", "DE": "Germany", "GB": "United Kingdom", "CA": "Canada",
+           "KR": "South Korea", "JP": "Japan", "CN": "China", "IN": "India", "ID": "Indonesia", "MY": "Malaysia"}
+CURRENCY = {"DE": "EUR", "JP": "JPY"}
+EXPAT_GUIDE = "/guides/expat-labels"
+EXPAT_CLASS = {"Open to expats": "x-open", "Expat possible": "x-maybe", "Local language required": "x-local",
+               "Work authorization needed": "x-auth", "Not stated": "x-none"}
 ORG_REF = {"@id": SITE + "/#org"}
 LINK_START, LINK_END = "<!--jobs-link-->", "<!--/jobs-link-->"
 
@@ -113,7 +118,7 @@ def place_text(job):
     parts = []
     for loc in job["locations"]:
         region = loc["region"] if loc["country"] in ("US", "CA") else COUNTRY.get(loc["country"], loc["country"])
-        parts.append(f'{loc["city"]}, {region}')
+        parts.append(f'{loc["city"]}, {region}' if loc.get("city") else region)
     return " and ".join(parts)
 
 
@@ -138,8 +143,10 @@ def json_ld(job, url, valid):
         "jobLocation": [{
             "@type": "Place",
             **({"name": loc["place"]} if loc.get("place") else {}),
-            "address": {"@type": "PostalAddress", "addressLocality": loc["city"],
-                        "addressRegion": loc["region"], "addressCountry": loc["country"]},
+            "address": {"@type": "PostalAddress",
+                        **({"addressLocality": loc["city"]} if loc.get("city") else {}),
+                        **({"addressRegion": loc["region"]} if loc.get("region") else {}),
+                        "addressCountry": loc["country"]},
         } for loc in job["locations"]],
         "directApply": False,
         "url": url,
@@ -152,7 +159,7 @@ def json_ld(job, url, valid):
         posting["employmentType"] = job["employmentType"] if len(job["employmentType"]) > 1 else job["employmentType"][0]
     pay = job.get("pay")
     if pay:
-        cur = "EUR" if job["locations"][0]["country"] == "DE" else "USD"
+        cur = CURRENCY.get(job["locations"][0]["country"], "USD")
         value = {"@type": "QuantitativeValue", "unitText": pay["unit"]}
         if pay.get("max") and pay["max"] != pay["min"]:
             value["minValue"], value["maxValue"] = pay["min"], pay["max"]
@@ -199,12 +206,18 @@ JOB_CSS = """<style>
 .apply{margin:22px 0 4px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .apply .btn{color:#fff}
 .fine{font-size:14px;color:#5A4650;margin:10px 0 0}
-.jl{list-style:none;padding:0;margin:0}
+{{XCSS}}.jl{list-style:none;padding:0;margin:0}
 .jl li{padding:12px 0;border-bottom:1px solid #F6CFDC}
 .jl a{font-size:17px;font-weight:800;color:#1A0A12;text-decoration:none}
 .jl a:hover{color:#D8125C}
 .jl span{display:block;font-size:14.5px;color:#5A4650;margin-top:2px}
 </style>"""
+
+
+EXPAT_CSS = """.facts .xl{display:inline-block;margin:2px 10px 0 0;padding:4px 10px;border-radius:4px;border:1.5px solid #1A0A12;font-size:14px;font-weight:800;color:#1A0A12;background:#fff}
+.facts .x-open{background:#1A0A12;color:#C9FF33}.facts .x-maybe{background:#F1FFC9}.facts .x-local,.facts .x-auth{background:#FFE1EB;border-color:#D8125C;color:#A60C45}.facts .x-none{border-color:#B9A6AF;color:#5A4650}
+.facts .xc{font-size:13.5px;color:#5A4650}
+"""
 
 
 def visa_fact(job):
@@ -233,9 +246,24 @@ REPEATED = set()  # (title, org) pairs listed in more than one city
 
 
 def city_tag(job):
-    if (job["title"], job["org"]) in REPEATED and job.get("locations"):
+    if (job["title"], job["org"]) in REPEATED and job.get("locations") and job["locations"][0].get("city"):
         return " in " + job["locations"][0]["city"]
     return ""
+
+
+def expat_facts(job):
+    """Expat label and the wording it rests on, for listings outside the U.S. Entries without an expat block show nothing"""
+    x = job.get("expat")
+    if not x:
+        return ""
+    label = "Not stated in the posting" if x["label"] == "Not stated" else x["label"]
+    out = (f'<div data-fact="expat" style="grid-column:1/-1"><b>Expat label</b>'
+           f'<span class="xl {EXPAT_CLASS[x["label"]]}">{esc(label)}</span> <a href="{EXPAT_GUIDE}">How we label this</a></div>')
+    for name, key in (("Posting language", "posting"), ("Local language", "local"), ("English", "english"),
+                      ("Remote or relocation", "support")):
+        out += f"<div><b>{name}</b>{esc(x[key])}</div>"
+    return out + (f'<div style="grid-column:1/-1" class="xc">Taken from the wording of the posting, checked {esc(x["checked"])}. '
+                  'Confirm visa details with the employer</div>')
 
 
 def job_page(shell, job, row, url, valid):
@@ -244,6 +272,8 @@ def job_page(shell, job, row, url, valid):
     desc = f'{job["title"]} at {job["org"]} in {place}. {job["payText"]}. Listed on the Frenzy Board by BeMyFrenzy'
     deadline_text = fmt_date(valid) if valid else "Rolling, apply soon"
     vf = ("\n        " + visa_fact(job)) if job.get("visa") else ""
+    if job.get("expat"):
+        vf += "\n        " + expat_facts(job)
     lists = ""
     if job["duties"]:
         lists += "<h2>What you would do</h2><ul>" + "".join(f"<li>{esc(d)}</li>" for d in job["duties"]) + "</ul>"
@@ -272,7 +302,7 @@ def job_page(shell, job, row, url, valid):
     </div></div></article>
   </main>"""
     return (shell.replace("{{HEAD}}", head(f"{title_full}{city_tag(job)} | BeMyFrenzy", desc, url))
-                 .replace("{{LD}}", JOB_CSS + "\n" + json_ld(job, url, valid))
+                 .replace("{{LD}}", JOB_CSS.replace("{{XCSS}}", EXPAT_CSS if job.get("expat") else "") + "\n" + json_ld(job, url, valid))
                  .replace("{{MAIN}}", main))
 
 
@@ -330,7 +360,7 @@ def listing_page(shell, job, row, url, valid):
     </div></div></article>
   </main>"""
     return (shell.replace("{{HEAD}}", head(f"{title_full} | BeMyFrenzy", desc, url))
-                 .replace("{{LD}}", JOB_CSS + "\n" + listing_ld(job, url))
+                 .replace("{{LD}}", JOB_CSS.replace("{{XCSS}}", "") + "\n" + listing_ld(job, url))
                  .replace("{{MAIN}}", main))
 
 
@@ -360,7 +390,7 @@ def index_page(shell, built):
     <article><div class="w"><div class="prose"><ul class="jl">{items}</ul></div></div></article>
   </main>"""
     return (shell.replace("{{HEAD}}", head(title, desc, url))
-                 .replace("{{LD}}", JOB_CSS + '\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")
+                 .replace("{{LD}}", JOB_CSS.replace("{{XCSS}}", "") + '\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")
                  .replace("{{MAIN}}", main))
 
 
