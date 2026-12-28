@@ -3,7 +3,7 @@
 (function () {
   var ON = false;
   var f = document.getElementById('mail-me');
-  if (!f || (!ON && /^(www\.)?bemyfrenzy\.com$/.test(location.hostname))) return;
+  if (!f || (!ON && !/-git-preview-|^localhost$/.test(location.hostname))) return;
   f.hidden = false;
   var m = f.querySelector('.mm-msg'), i = f.querySelector('#mm-email'), b = f.querySelector('button'), w = f.querySelector('[name=weekly]');
   var SAY = { off: 'Listing emails are not switched on yet', limit: 'That is a lot of emails in one hour. Try again later', email: 'Add a full email address, like you@gmail.com' };
