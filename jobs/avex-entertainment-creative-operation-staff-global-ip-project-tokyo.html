@@ -19,9 +19,9 @@
 <meta name="theme-color" content="#FF2A78">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/dm-sans-latin-v6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/caveat-brush-latin-v6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 body{margin:0;background:#FFF7FA}
 a{color:#D8125C}a:hover{color:#1A0A12}
@@ -212,6 +212,11 @@ section,footer{padding-top:32px!important;padding-bottom:32px!important;border-c
 .facts b{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#D8125C;margin-bottom:2px}
 .apply{margin:22px 0 4px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .apply .btn{color:#fff}
+.mail-me{margin:18px 0 6px;max-width:560px}.mail-me[hidden]{display:none}.mail-me label{display:block;font-size:15px;font-weight:800;margin:0 0 7px}
+.mm-row{display:flex;gap:8px}.mm-row input{font:inherit;font-size:16px;flex:1 1 auto;min-width:0;height:48px;padding:0 13px;border:2px solid #1A0A12;border-radius:4px;background:#fff;color:#1A0A12;box-sizing:border-box}
+.mm-row button{font:inherit;font-weight:800;font-size:14px;height:48px;padding:0 18px;border:2px solid #1A0A12;border-radius:4px;background:#C9FF33;color:#1A0A12;cursor:pointer;white-space:nowrap}.mm-row button:disabled{opacity:.6}
+.mail-me .mm-ck{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;margin:10px 0 0;cursor:pointer}.mm-ck input{width:18px;height:18px;margin:2px 0 0;accent-color:#FF2A78}
+.mm-hp{position:absolute;left:-9999px}.mm-msg{margin:9px 0 0;font-size:15px;font-weight:700}.mm-msg:empty{display:none}.mail-me.done .mm-row,.mail-me.done .mm-ck{display:none}
 .fine{font-size:14px;color:#5A4650;margin:10px 0 0}
 .facts .xl{display:inline-block;margin:2px 10px 0 0;padding:4px 10px;border-radius:4px;border:1.5px solid #1A0A12;font-size:14px;font-weight:800;color:#1A0A12;background:#fff}
 .facts .x-open{background:#1A0A12;color:#C9FF33}.facts .x-maybe{background:#F1FFC9}.facts .x-local,.facts .x-auth{background:#FFE1EB;border-color:#D8125C;color:#A60C45}.facts .x-none{border-color:#B9A6AF;color:#5A4650}
@@ -258,9 +263,16 @@ section,footer{padding-top:32px!important;padding-bottom:32px!important;border-c
         <div><b>Type</b>Contract</div>
         <div><b>Apply by</b>Rolling, apply soon</div>
         <div data-fact="visa" style="grid-column:1/-1"><b>Visa and citizenship</b>Not mentioned in the posting. If you need visa sponsorship, ask the employer before you apply</div>
-        <div data-fact="expat" style="grid-column:1/-1"><b>Expat label</b><span class="xl x-local">Local language required</span> <a href="/guides/expat-labels">How we label this</a></div><div><b>Posting language</b>Japanese</div><div><b>Local language</b>Business level Japanese or Korean</div><div><b>English</b>Preferred</div><div><b>Remote or relocation</b>Some remote days stated. Relocation not mentioned</div><div style="grid-column:1/-1" class="xc">Taken from the wording of the posting, checked Dec 27, 2026. Confirm visa details with the employer</div>
+        <div data-fact="expat" style="grid-column:1/-1"><b>Expat label</b><span class="xl x-local">Local language required</span></div><div><b>Posting language</b>Japanese</div><div><b>Local language</b>Business level Japanese or Korean</div><div><b>English</b>Preferred</div><div><b>Remote or relocation</b>Some remote days stated. Relocation not mentioned</div><div style="grid-column:1/-1" class="xc">Taken from the wording of the posting, checked Dec 27, 2026. Confirm visa details with the employer</div>
       </div>
       <div class="apply"><a class="btn btn-pink" href="https://hrmos.co/pages/avex/jobs/2313196458807910400?utm_source=bemyfrenzy&amp;utm_medium=referral&amp;utm_campaign=opportunities" rel="noopener">Apply on Avex Careers</a></div>
+      <form class="mail-me" id="mail-me" hidden novalidate>
+        <label for="mm-email">Email me this listing</label>
+        <div class="mm-row"><input type="email" id="mm-email" name="email" required autocomplete="email" placeholder="Your email"><button type="submit">Send it</button></div>
+        <label class="mm-ck"><input type="checkbox" name="weekly"><span>Also send me new Kpop listings, one email a week at most</span></label>
+        <input class="mm-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="mm-msg" role="status" aria-live="polite"></p>
+      </form><script src="/email-listing.js" defer></script>
       <p class="fine">BeMyFrenzy lists this role and does not hire for it. Details were checked on the employer's own page, which has the final word</p>
     </div></header>
     <article><div class="w"><div class="prose">

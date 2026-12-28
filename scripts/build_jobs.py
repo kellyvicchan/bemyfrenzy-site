@@ -37,7 +37,6 @@ TYPE_TEXT = {"FULL_TIME": "Full time", "PART_TIME": "Part time", "TEMPORARY": "T
 COUNTRY = {"US": "United States", "DE": "Germany", "GB": "United Kingdom", "CA": "Canada",
            "KR": "South Korea", "JP": "Japan", "CN": "China", "IN": "India", "ID": "Indonesia", "MY": "Malaysia"}
 CURRENCY = {"DE": "EUR", "JP": "JPY"}
-EXPAT_GUIDE = "/guides/expat-labels"
 EXPAT_CLASS = {"Open to expats": "x-open", "Expat possible": "x-maybe", "Local language required": "x-local",
                "Work authorization needed": "x-auth", "Not stated": "x-none"}
 ORG_REF = {"@id": SITE + "/#org"}
@@ -205,6 +204,11 @@ JOB_CSS = """<style>
 .facts b{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#D8125C;margin-bottom:2px}
 .apply{margin:22px 0 4px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .apply .btn{color:#fff}
+.mail-me{margin:18px 0 6px;max-width:560px}.mail-me[hidden]{display:none}.mail-me label{display:block;font-size:15px;font-weight:800;margin:0 0 7px}
+.mm-row{display:flex;gap:8px}.mm-row input{font:inherit;font-size:16px;flex:1 1 auto;min-width:0;height:48px;padding:0 13px;border:2px solid #1A0A12;border-radius:4px;background:#fff;color:#1A0A12;box-sizing:border-box}
+.mm-row button{font:inherit;font-weight:800;font-size:14px;height:48px;padding:0 18px;border:2px solid #1A0A12;border-radius:4px;background:#C9FF33;color:#1A0A12;cursor:pointer;white-space:nowrap}.mm-row button:disabled{opacity:.6}
+.mail-me .mm-ck{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:500;margin:10px 0 0;cursor:pointer}.mm-ck input{width:18px;height:18px;margin:2px 0 0;accent-color:#FF2A78}
+.mm-hp{position:absolute;left:-9999px}.mm-msg{margin:9px 0 0;font-size:15px;font-weight:700}.mm-msg:empty{display:none}.mail-me.done .mm-row,.mail-me.done .mm-ck{display:none}
 .fine{font-size:14px;color:#5A4650;margin:10px 0 0}
 {{XCSS}}.jl{list-style:none;padding:0;margin:0}
 .jl li{padding:12px 0;border-bottom:1px solid #F6CFDC}
@@ -242,6 +246,16 @@ def highlight_block(job, heading):
     return out
 
 
+# Email me this listing. Stays hidden on the live site until /email-listing.js has ON = true
+EMAIL_BLOCK = """<form class="mail-me" id="mail-me" hidden novalidate>
+        <label for="mm-email">Email me this listing</label>
+        <div class="mm-row"><input type="email" id="mm-email" name="email" required autocomplete="email" placeholder="Your email"><button type="submit">Send it</button></div>
+        <label class="mm-ck"><input type="checkbox" name="weekly"><span>Also send me new Kpop listings, one email a week at most</span></label>
+        <input class="mm-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="mm-msg" role="status" aria-live="polite"></p>
+      </form><script src="/email-listing.js" defer></script>"""
+
+
 REPEATED = set()  # (title, org) pairs listed in more than one city
 
 
@@ -258,7 +272,7 @@ def expat_facts(job):
         return ""
     label = "Not stated in the posting" if x["label"] == "Not stated" else x["label"]
     out = (f'<div data-fact="expat" style="grid-column:1/-1"><b>Expat label</b>'
-           f'<span class="xl {EXPAT_CLASS[x["label"]]}">{esc(label)}</span> <a href="{EXPAT_GUIDE}">How we label this</a></div>')
+           f'<span class="xl {EXPAT_CLASS[x["label"]]}">{esc(label)}</span></div>')
     for name, key in (("Posting language", "posting"), ("Local language", "local"), ("English", "english"),
                       ("Remote or relocation", "support")):
         out += f"<div><b>{name}</b>{esc(x[key])}</div>"
@@ -294,6 +308,7 @@ def job_page(shell, job, row, url, valid):
         <div><b>Apply by</b>{esc(deadline_text)}</div>{vf}
       </div>
       <div class="apply"><a class="btn btn-pink" href="{esc(apply_url(row["href"]))}" rel="noopener">Apply on {esc(job.get("applyOn") or ("the " + job["org"] + " site"))}</a></div>
+      {EMAIL_BLOCK}
       <p class="fine">BeMyFrenzy lists this role and does not hire for it. Details were checked on the employer's own page, which has the final word</p>
     </div></header>
     <article><div class="w"><div class="prose">
@@ -352,6 +367,7 @@ def listing_page(shell, job, row, url, valid):
       <p class="lede">{esc(job["summary"])}</p>
       <div class="facts">{facts}</div>
       <div class="apply"><a class="btn btn-pink" href="{esc(apply_url(row["href"]))}" rel="noopener">{esc(go)}</a></div>
+      {EMAIL_BLOCK}
       <p class="fine">BeMyFrenzy lists this and is not the organizer. Details were checked on the organizer's own page, which has the final word</p>
     </div></header>
     <article><div class="w"><div class="prose">
@@ -475,6 +491,15 @@ def main():
         built.append((job, (row, valid, ("/jobs/" if is_job else "/listings/") + job["slug"])))
 
     outputs = {}
+    mail = {}
+    for job, (row, valid, path) in built:
+        facts = dict(job.get("facts") or [])
+        mail[path] = {"title": job["title"], "org": job["org"],
+                      "pay": job.get("payText") or facts.get("Pay") or facts.get("Cost") or "",
+                      "where": job.get("workplace") or job.get("where") or "",
+                      "by": fmt_date(valid) if valid else job.get("deadlineText", "Rolling, apply soon"),
+                      "tips": job.get("highlight", [])}
+    outputs["api/_listings.json"] = json.dumps(mail, ensure_ascii=False, indent=0) + "\n"
     for job, (row, valid, path) in built:
         url = SITE + path
         page = job_page if path.startswith("/jobs/") else listing_page
